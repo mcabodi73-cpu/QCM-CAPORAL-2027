@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prépa Caporal SPP 2027</title>
+<title>Objectif Caporal SPP 2027</title>
 
 <style>
 :root {
@@ -286,30 +286,98 @@ footer {
   font-size:12px;
 }
 
+/* Logo sur la photo */
+
 .hero {
-  position: relative;
-  padding-top: 100px;
+  position:relative;
+  padding-top:100px;
 }
 
 .hero-logo {
-  position: absolute;
-  top: 15px;
-  left: 20px;
-  width: 35%;
-  max-width: 550px;
-  height: auto;
-  z-index: 2;
+  position:absolute;
+  top:15px;
+  left:20px;
+  width:35%;
+  max-width:550px;
+  height:auto;
+  z-index:2;
 }
 
-@media (max-width: 600px) {
+/* Nouvelle présentation */
+
+.hero-description {
+  max-width:720px;
+  color:#e0e7f0;
+  font-size:16px;
+  line-height:1.65;
+}
+
+.hero-description p {
+  max-width:720px;
+}
+
+.hero-description strong {
+  color:white;
+}
+
+.hero-features {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:12px;
+  margin-top:25px;
+  max-width:760px;
+}
+
+.hero-feature {
+  background:rgba(39,59,86,.94);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:12px;
+  padding:17px;
+}
+
+.hero-feature strong {
+  display:block;
+  color:white;
+  font-size:15px;
+  margin-bottom:6px;
+}
+
+.hero-feature p {
+  margin:0;
+  color:#d5deeb;
+  font-size:13px;
+  line-height:1.5;
+  max-width:none;
+}
+
+.hero-note {
+  max-width:760px !important;
+  margin-top:22px;
+  color:#e0e7f0;
+  font-size:13px;
+}
+
+@media (max-width:600px) {
   .hero {
-    padding-top: 90px;
+    padding-top:90px;
   }
 
   .hero-logo {
-    width: 65%;
-    left: 12px;
-    top: 12px;
+    width:65%;
+    left:12px;
+    top:12px;
+  }
+
+  .hero-features {
+    grid-template-columns:1fr;
+  }
+
+  .hero-description {
+    font-size:14px;
+  }
+
+  .hero-feature {
+    padding:14px;
   }
 }
 </style>
@@ -327,27 +395,89 @@ footer {
 
   <div class="hero-content">
 
+    <div class="eyebrow">
+      PRÉPARATION AU CONCOURS 2027
+    </div>
 
+    <h1>Objectif Caporal SPP 2027</h1>
 
-
-
-      <div class="eyebrow">
-        PRÉPARATION AU CONCOURS
-      </div>
-
-      <h1>Concours Caporal SPP 2027</h1>
+    <div class="hero-description">
 
       <p>
-        Prépare ton concours avec un entraînement
-        simple, efficace et régulier.
+        <strong>
+          Une préparation complète et structurée
+          pour réussir le concours de caporal
+          de sapeurs-pompiers professionnels.
+        </strong>
       </p>
 
-      <div class="tags">
-        <span class="tag">20 questions / jour</span>
-        <span class="tag">10–15 minutes</span>
-      </div>
+      <p>
+        Entraîne-toi avec des QCM inspirés des
+        épreuves du concours, élaborés à partir
+        des référentiels officiels :
+        guides de doctrine opérationnelle (GDO),
+        guides de techniques opérationnelles (GTO)
+        et autres documents de référence.
+      </p>
+
+      <p>
+        Une plateforme particulièrement adaptée
+        aux sapeurs-pompiers volontaires préparant
+        le deuxième concours externe.
+      </p>
+
     </div>
-  </section>
+
+    <div class="hero-features">
+
+      <div class="hero-feature">
+        <strong>📚 Référentiels officiels</strong>
+        <p>
+          Des contenus fondés sur les documents
+          de référence des sapeurs-pompiers.
+        </p>
+      </div>
+
+      <div class="hero-feature">
+        <strong>📝 QCM et concours blancs</strong>
+        <p>
+          Des exercices inspirés des épreuves
+          pour tester tes connaissances.
+        </p>
+      </div>
+
+      <div class="hero-feature">
+        <strong>✓ Corrections expliquées</strong>
+        <p>
+          Des explications claires et des références
+          documentaires lorsqu'elles sont disponibles.
+        </p>
+      </div>
+
+      <div class="hero-feature">
+        <strong>📈 Progression régulière</strong>
+        <p>
+          Un entraînement quotidien, des fiches
+          de révision et un suivi de progression.
+        </p>
+      </div>
+
+    </div>
+
+    <p class="hero-note">
+      Chaque question vise à renforcer tes
+      connaissances opérationnelles en s'appuyant
+      sur les référentiels officiels.
+    </p>
+
+    <div class="tags">
+      <span class="tag">20 questions / jour</span>
+      <span class="tag">10–15 minutes</span>
+      <span class="tag">Concours blanc : 40 questions</span>
+    </div>
+
+  </div>
+</section>
 </header>
 
 <main>
@@ -370,7 +500,7 @@ footer {
   </div>
 
   <button class="full" onclick="startQuiz()">
-    Commencer gratuitement
+    Tester mes connaissances gratuitement
   </button>
 </section>
 
@@ -594,7 +724,7 @@ footer {
 </main>
 
 <footer>
-  PRÉPA CAPORAL SPP 2027
+  OBJECTIF CAPORAL SPP 2027
   <p>
     Plateforme indépendante de préparation
     au concours.
