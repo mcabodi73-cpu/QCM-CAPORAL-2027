@@ -1,16 +1,20 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QCM Caporal SPP 2027</title>
+<title>Prépa Caporal SPP 2027</title>
+
 <style>
 :root {
-  --red:#dc3545;
   --navy:#14243e;
+  --red:#bd2835;
   --bg:#f3f5f9;
 }
-* { box-sizing:border-box; }
+
+* {box-sizing:border-box}
+
 body {
   margin:0;
   font-family:Arial,sans-serif;
@@ -18,216 +22,562 @@ body {
   color:#202938;
   line-height:1.5;
 }
+
 header {
   background:var(--navy);
   color:white;
-  text-align:center;
-  padding:42px 20px;
 }
-header h1 { margin:10px 0; font-size:30px; }
-header p { color:#dce5f2; }
-main { max-width:760px; margin:auto; padding:20px; }
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.logo {
+  background:var(--red);
+  border-radius:10px;
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.logo svg {
+  width:27px;
+  height:27px;
+  fill:white;
+}
+
+.brand small {
+  display:block;
+  color:#cbd5e1;
+}
+
+.hero {
+  min-height:340px;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(90deg,
+      rgba(13,27,48,.95),
+      rgba(13,27,48,.55)),
+    url("casque-f1.jpg") center/cover no-repeat;
+  background-color:var(--navy);
+}
+
+.hero-content {
+  max-width:900px;
+  margin:auto;
+  width:100%;
+  padding:45px 22px;
+}
+
+.hero h1 {
+  font-size:clamp(30px,5vw,46px);
+  line-height:1.15;
+}
+
+.hero p {
+  color:#e0e7f0;
+  max-width:500px;
+}
+
+.eyebrow {
+  color:#ffb9bf;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+}
+
+.tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:16px 0;
+}
+
+.tag {
+  background:#eaf0f7;
+  color:#34445c;
+  border-radius:20px;
+  padding:6px 11px;
+  font-size:12px;
+}
+
+.hero .tag {
+  background:#30435d;
+  color:white;
+}
+
+main {
+  max-width:800px;
+  margin:auto;
+  padding:20px 15px;
+}
+
 .card {
   background:white;
+  border-radius:16px;
   padding:24px;
-  border-radius:15px;
   margin-bottom:20px;
-  box-shadow:0 3px 12px #0000000b;
+  box-shadow:0 3px 15px #0000000b;
 }
-h2 { margin-top:0; }
-.price { font-size:34px; font-weight:bold; }
-.price small { font-size:16px; font-weight:normal; }
+
+h2 {margin-top:0}
+
 button {
   background:var(--red);
   color:white;
   border:0;
-  padding:13px 18px;
   border-radius:9px;
-  font-size:16px;
+  padding:14px 20px;
+  font-size:15px;
+  font-weight:bold;
   cursor:pointer;
 }
-button:disabled { opacity:.5; }
-button.secondary { background:var(--navy); }
-button:focus-visible, input:focus-visible {
-  outline:3px solid #f7b731;
+
+button.full {width:100%}
+button.secondary {background:var(--navy)}
+button:disabled {opacity:.55;cursor:default}
+
+.price {
+  font-size:37px;
+  font-weight:bold;
+  color:var(--red);
 }
-.feature { margin:14px 0; }
-.feature strong { display:block; }
-.feature span { color:#596578; font-size:14px; }
-.tag {
-  display:inline-block;
-  background:#eaf0f7;
-  padding:5px 10px;
-  border-radius:20px;
-  font-size:13px;
-  margin:3px;
+
+.price small {
+  font-size:16px;
+  color:#647084;
+  font-weight:normal;
 }
+
+.highlight {
+  background:#f2f5fa;
+  border-radius:12px;
+  padding:17px;
+  margin:18px 0;
+}
+
+.week {
+  border:1px solid #e1e5ec;
+  border-radius:12px;
+  padding:17px;
+  margin:20px 0;
+}
+
+.days {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:5px;
+  margin:15px 0;
+}
+
+.day {
+  background:var(--navy);
+  color:white;
+  border-radius:7px;
+  text-align:center;
+  padding:10px 2px;
+  font-size:12px;
+}
+
+.day span {
+  display:block;
+  font-size:11px;
+}
+
+.weekend {
+  border-top:1px solid #ddd;
+  margin-top:18px;
+  padding-top:15px;
+}
+
+.feature {
+  display:flex;
+  gap:12px;
+  margin:20px 0;
+}
+
+.check {
+  color:#16803a;
+  font-size:22px;
+  font-weight:bold;
+}
+
+.feature strong {display:block}
+
+.feature small {
+  display:block;
+  color:#647084;
+  margin-top:4px;
+}
+
+.slogan {
+  text-align:center;
+  font-weight:bold;
+  font-size:17px;
+  padding:20px 5px;
+}
+
+.training {
+  padding:17px;
+  border:1px solid #e1e5ec;
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.training p {
+  color:#647084;
+  font-size:14px;
+}
+
+.hidden {display:none}
+
 .option {
   display:block;
-  padding:12px;
-  margin:9px 0;
   border:1px solid #d6dce6;
-  border-radius:8px;
+  border-radius:9px;
+  padding:13px;
+  margin:10px 0;
   cursor:pointer;
 }
-.option input { margin-right:9px; }
-.hidden { display:none; }
-.correct { color:#16803a; }
-.wrong { color:#c62828; }
-.explanation {
-  background:#f2f5fa;
-  padding:12px;
-  border-radius:8px;
-  margin-top:10px;
-}
+
+.option input {margin-right:10px}
+
 .progress {
   height:9px;
   background:#e3e8f0;
   border-radius:20px;
   overflow:hidden;
-  margin-bottom:18px;
 }
-.progress div {
+
+#bar {
   background:var(--red);
   height:100%;
-  transition:width .2s;
+  width:0;
 }
+
+.actions {
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:20px;
+}
+
+.explanation {
+  background:#f2f5fa;
+  padding:14px;
+  border-radius:10px;
+  margin:15px 0;
+}
+
+.correct {color:green}
+.wrong {color:#c62828}
+
 footer {
   text-align:center;
   color:#647084;
-  padding:25px;
-  font-size:13px;
+  padding:30px;
+  font-size:12px;
 }
-a { color:#1764b0; }
 </style>
 </head>
+
 <body>
 
 <header>
-  <div>PRÉPARATION CONCOURS SPP</div>
-  <h1>QCM Caporal SPP 2027</h1>
-  <p>Entraîne-toi, progresse et prépare ton concours
-  de sapeur-pompier professionnel.</p>
-  <span class="tag">SUAP</span>
-  <span class="tag">Incendie</span>
-  <span class="tag">Opérations diverses</span>
-  <span class="tag">Sécurité</span>
+  <div class="brand">
+    <div class="logo">
+      <svg viewBox="0 0 24 24"
+           aria-label="Flamme">
+        <path d="M12 2C10 6 6 8 6 13a6 6 0 0 0 12 0c0-3-2-5-3-7-.5 2-1.5 3-3 4 0-3 1-5 0-8zm0 10c2 2 3 3.5 3 5a3 3 0 0 1-6 0c0-2 1-3.5 3-5z"/>
+      </svg>
+    </div>
+    <div>
+      <strong>PRÉPA CAPORAL SPP</strong>
+      <small>CONCOURS 2027</small>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">
+        PRÉPARATION AU CONCOURS
+      </div>
+
+      <h1>Concours Caporal SPP 2027</h1>
+
+      <p>
+        Prépare ton concours avec un entraînement
+        simple, efficace et régulier.
+      </p>
+
+      <div class="tags">
+        <span class="tag">20 questions / jour</span>
+        <span class="tag">10–15 minutes</span>
+      </div>
+    </div>
+  </section>
 </header>
 
 <main>
+
 <section class="card" id="discovery">
-  <h2>QCM découverte gratuit</h2>
-  <p>Teste tes connaissances avec 10 questions
-  sur les différents thèmes du concours.</p>
+  <h2>QCM découverte</h2>
+
+  <p><strong style="color:green">GRATUIT</strong></p>
+
   <p>
+    Teste tes connaissances avec 10 questions
+    sur les différents thèmes du concours,
+    sans abonnement.
+  </p>
+
+  <div class="tags">
     <span class="tag">10 questions</span>
     <span class="tag">Réponses multiples</span>
-    <span class="tag">Correction détaillée</span>
-  </p>
-  <button onclick="startQuiz()">Commencer gratuitement</button>
+    <span class="tag">Corrigé final</span>
+  </div>
+
+  <button class="full" onclick="startQuiz()">
+    Commencer gratuitement
+  </button>
 </section>
 
 <section class="card hidden" id="quiz">
   <h2>QCM découverte</h2>
   <p id="counter"></p>
-  <div class="progress"><div id="bar"></div></div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
   <h3 id="question"></h3>
   <p id="instruction"></p>
   <div id="options"></div>
-  <button class="secondary" id="previous"
-    onclick="previousQuestion()">Précédent</button>
-  <button id="next" onclick="nextQuestion()">Suivant</button>
+
+  <div class="actions">
+    <button class="secondary"
+      id="previous"
+      onclick="previousQuestion()">
+      Précédent
+    </button>
+
+    <button id="next"
+      onclick="nextQuestion()">
+      Suivant
+    </button>
+  </div>
 </section>
 
 <section class="card hidden" id="results">
   <h2>Résultats du QCM</h2>
   <h3 id="score"></h3>
   <div id="corrections"></div>
-  <button onclick="startQuiz()">Recommencer</button>
+
+  <button onclick="startQuiz()">
+    Recommencer
+  </button>
 </section>
 
 <section class="card" id="premium">
+
   <h2>Abonnement Premium</h2>
-  <div class="price">5,90 € <small>/ mois</small></div>
-  <h3>Seulement 10 à 15 minutes par jour !</h3>
-  <p>
-    Pas besoin de passer des heures à réviser.
-    Avec seulement 20 questions quotidiennes,
-    entraîne-toi à ton rythme sur tous les thèmes
-    du concours de caporal SPP.
-  </p>
-  <p>
-    Un programme court, simple et régulier pour
-    progresser chaque jour, même avec un emploi
-    du temps chargé.
-  </p>
+
+  <div class="price">
+    5,90 € <small>/ mois</small>
+  </div>
+
+  <h3>
+    Un petit entraînement chaque jour,
+    un concours blanc chaque week-end.
+  </h3>
+
+  <div class="highlight">
+    <strong>
+      Seulement 10 à 15 minutes par jour !
+    </strong>
+
+    <p>
+      Pas besoin de passer des heures à réviser.
+      Un programme court, simple et régulier
+      pour progresser chaque jour, même avec
+      un emploi du temps chargé.
+    </p>
+  </div>
+
+  <div class="week">
+    <h3>Ton programme de la semaine</h3>
+
+    <strong>Du lundi au vendredi</strong>
+    <p>20 questions par jour — 10 à 15 minutes.</p>
+
+    <div class="days">
+      <div class="day">Lun<span>20 Q</span></div>
+      <div class="day">Mar<span>20 Q</span></div>
+      <div class="day">Mer<span>20 Q</span></div>
+      <div class="day">Jeu<span>20 Q</span></div>
+      <div class="day">Ven<span>20 Q</span></div>
+    </div>
+
+    <p>
+      Des questions sur les différents thèmes
+      du concours, accompagnées d'une
+      fiche de révision quotidienne.
+    </p>
+
+    <div class="weekend">
+      <h3>Le week-end</h3>
+      <h3>Concours blanc — 40 questions</h3>
+
+      <p>
+        Chaque semaine, un nouveau QCM type
+        concours à réaliser le samedi ou le
+        dimanche, selon tes disponibilités.
+      </p>
+
+      <div class="tags">
+        <span class="tag">Chronométré</span>
+        <span class="tag">40 questions</span>
+        <span class="tag">Corrigé final</span>
+      </div>
+    </div>
+  </div>
+
+  <h3>Tout ce qui est inclus</h3>
 
   <div class="feature">
-    <strong>✓ 20 questions chaque jour</strong>
-    <span>Un entraînement varié et équilibré
-    entre les thèmes du concours.</span>
+    <span class="check">✓</span>
+    <div>
+      <strong>20 questions chaque jour</strong>
+      <small>
+        Du lundi au vendredi, sur tous les
+        thèmes du concours.
+      </small>
+    </div>
   </div>
+
   <div class="feature">
-    <strong>✓ Réponses simples ou multiples</strong>
-    <span>Des questions au format concours.</span>
+    <span class="check">✓</span>
+    <div>
+      <strong>Réponses simples ou multiples</strong>
+      <small>
+        Une ou plusieurs bonnes réponses possibles.
+      </small>
+    </div>
   </div>
+
   <div class="feature">
-    <strong>✓ Corrections détaillées</strong>
-    <span>Les bonnes réponses, des explications
-    et des liens vers les référentiels GDO,
-    GTO et SUAP lorsque disponibles.</span>
+    <span class="check">✓</span>
+    <div>
+      <strong>Corrections détaillées</strong>
+      <small>
+        Bonnes réponses, explications claires
+        et liens vers les référentiels GDO,
+        GTO et SUAP lorsqu'ils sont disponibles.
+      </small>
+    </div>
   </div>
+
   <div class="feature">
-    <strong>✓ Une fiche de révision quotidienne</strong>
-    <span>Un rappel essentiel pour progresser
-    régulièrement.</span>
+    <span class="check">✓</span>
+    <div>
+      <strong>Fiche de révision quotidienne</strong>
+      <small>
+        Une fiche du lundi au vendredi
+        pour retenir l'essentiel.
+      </small>
+    </div>
   </div>
+
   <div class="feature">
-    <strong>✓ Concours blancs</strong>
-    <span>40 questions chronométrées dans
-    les conditions du concours.</span>
+    <span class="check">✓</span>
+    <div>
+      <strong>Concours blanc hebdomadaire</strong>
+      <small>
+        40 questions chronométrées chaque
+        week-end, avec correction à la fin.
+      </small>
+    </div>
   </div>
+
   <div class="feature">
-    <strong>✓ Suivi de progression</strong>
-    <span>Résultats, statistiques et thèmes
-    à retravailler.</span>
+    <span class="check">✓</span>
+    <div>
+      <strong>Suivi de progression</strong>
+      <small>
+        Historique des scores, statistiques
+        et thèmes à retravailler.
+      </small>
+    </div>
   </div>
-  <p><strong>Une préparation efficace,
-  quelques minutes chaque jour.</strong></p>
-  <button disabled>Abonnement bientôt disponible</button>
-  <p><small>Offre en préparation.
-  Aucun paiement n'est activé.</small></p>
+
+  <div class="slogan">
+    Une préparation efficace,
+    quelques minutes chaque jour.
+  </div>
+
+  <button class="full" disabled>
+    Abonnement bientôt disponible
+  </button>
+
+  <p style="text-align:center;font-size:12px;color:#647084">
+    Offre en préparation. Aucun paiement activé.
+  </p>
+
 </section>
 
 <section class="card">
   <h2>Mes entraînements</h2>
-  <h3>Entraînement quotidien</h3>
-  <p>20 questions par jour, tous thèmes mélangés.
-  Correction complète à la fin de la série.</p>
-  <p><span class="tag">10–15 minutes</span>
-  <span class="tag">Premium</span></p>
-  <hr>
-  <h3>Concours blanc</h3>
-  <p>40 questions chronométrées, avec correction
-  après la dernière question.</p>
-  <hr>
-  <h3>Fiches de révision</h3>
-  <p>Une fiche quotidienne pour revoir les
-  connaissances essentielles.</p>
-  <hr>
-  <h3>Ma progression</h3>
-  <p>Retrouve tes résultats et identifie
-  les thèmes à améliorer.</p>
+
+  <div class="training">
+    <strong>Entraînement du jour</strong>
+    <p>
+      20 questions mélangées du lundi au vendredi,
+      avec correction à la fin.
+    </p>
+  </div>
+
+  <div class="training">
+    <strong>Concours blanc du week-end</strong>
+    <p>
+      40 questions type concours, chronométrées,
+      avec résultat et corrigé final.
+    </p>
+  </div>
+
+  <div class="training">
+    <strong>Fiche de révision quotidienne</strong>
+    <p>
+      L'essentiel à retenir chaque jour.
+    </p>
+  </div>
+
+  <div class="training">
+    <strong>Ma progression</strong>
+    <p>
+      Scores, statistiques et points faibles.
+    </p>
+  </div>
 </section>
+
 </main>
 
 <footer>
-  QCM Caporal SPP 2027<br>
-  Plateforme indépendante de préparation au concours.
+  PRÉPA CAPORAL SPP 2027
+  <p>
+    Plateforme indépendante de préparation
+    au concours.
+  </p>
 </footer>
 
 <script>
-const questions = [
+const questions=[
 {
  q:"Quel numéro permet de joindre les secours d'urgence européens ?",
  a:["15","17","112","18"],
@@ -296,20 +646,26 @@ let answers=[];
 function startQuiz(){
  current=0;
  answers=questions.map(()=>[]);
+
  document.getElementById("discovery").classList.add("hidden");
  document.getElementById("results").classList.add("hidden");
  document.getElementById("quiz").classList.remove("hidden");
+
  showQuestion();
  document.getElementById("quiz").scrollIntoView();
 }
 
 function showQuestion(){
  const q=questions[current];
+
  document.getElementById("counter").textContent=
   "Question "+(current+1)+" sur "+questions.length;
+
  document.getElementById("bar").style.width=
   ((current+1)/questions.length*100)+"%";
+
  document.getElementById("question").textContent=q.q;
+
  document.getElementById("instruction").textContent=
   q.good.length>1
   ?"Plusieurs réponses possibles."
@@ -317,17 +673,22 @@ function showQuestion(){
 
  const area=document.getElementById("options");
  area.innerHTML="";
+
  q.a.forEach((answer,i)=>{
   const label=document.createElement("label");
   label.className="option";
+
   const input=document.createElement("input");
   input.type=q.good.length>1?"checkbox":"radio";
   input.name="answer";
   input.checked=answers[current].includes(i);
+
   input.onchange=()=>{
    if(q.good.length>1){
     if(input.checked){
-     answers[current].push(i);
+     if(!answers[current].includes(i)){
+      answers[current].push(i);
+     }
     }else{
      answers[current]=answers[current].filter(x=>x!==i);
     }
@@ -336,18 +697,24 @@ function showQuestion(){
    }
    showQuestion();
   };
+
   label.appendChild(input);
   label.appendChild(document.createTextNode(answer));
   area.appendChild(label);
  });
+
  document.getElementById("previous").disabled=current===0;
+
  document.getElementById("next").textContent=
   current===questions.length-1
   ?"Terminer le QCM":"Suivant";
 }
 
 function previousQuestion(){
- if(current>0){current--;showQuestion();}
+ if(current>0){
+  current--;
+  showQuestion();
+ }
 }
 
 function nextQuestion(){
@@ -368,18 +735,22 @@ function finishQuiz(){
  let score=0;
  const area=document.getElementById("corrections");
  area.innerHTML="";
+
  questions.forEach((q,i)=>{
   const correct=sameAnswers(answers[i],q.good);
   if(correct)score++;
+
   const block=document.createElement("div");
   block.className="explanation";
+
   const title=document.createElement("h3");
   title.textContent=(i+1)+". "+q.q;
   block.appendChild(title);
 
   const status=document.createElement("p");
   status.className=correct?"correct":"wrong";
-  status.textContent=correct?"Bonne réponse":"Réponse incorrecte";
+  status.textContent=correct
+   ?"Bonne réponse":"Réponse incorrecte";
   block.appendChild(status);
 
   const given=document.createElement("p");
@@ -397,14 +768,18 @@ function finishQuiz(){
   const explanation=document.createElement("p");
   explanation.textContent=q.why;
   block.appendChild(explanation);
+
   area.appendChild(block);
  });
+
  document.getElementById("score").textContent=
   "Ton score : "+score+" / "+questions.length;
+
  document.getElementById("quiz").classList.add("hidden");
  document.getElementById("results").classList.remove("hidden");
  document.getElementById("results").scrollIntoView();
 }
 </script>
+
 </body>
 </html>
