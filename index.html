@@ -3,38 +3,63 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Préparation au concours de caporal SPP 2027 : QCM, concours blancs, corrections et révisions.">
 <title>Objectif Caporal SPP 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root {
   --navy:#14243e;
   --red:#bd2835;
+  --pink:#f0a3ab;
   --bg:#f3f5f9;
+  --muted:#647084;
 }
-* {box-sizing:border-box}
+
+* {
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
 body {
   margin:0;
-  font-family:Arial,sans-serif;
   background:var(--bg);
   color:#202938;
-  line-height:1.5;
+  font-family:Montserrat,Arial,sans-serif;
+  line-height:1.6;
 }
+
+button {
+  font-family:inherit;
+}
+
+/* ACCUEIL ET PHOTO CASQUE F1 */
+
 header {
   background:#020c1e;
-  color:white;
 }
+
 .hero {
   position:relative;
-  padding-top:100px;
-  min-height:340px;
-  display:flex;
-  align-items:center;
+  min-height:650px;
+  color:#fff;
   background:
-    linear-gradient(90deg,rgba(13,27,48,.95),rgba(13,27,48,.55)),
-    url('casque-f1.jpg') center/cover no-repeat;
+    linear-gradient(
+      90deg,
+      rgba(10,22,42,.92),
+      rgba(10,22,42,.72)
+    ),
+    url("casque-f1.jpg") center center/cover no-repeat;
   background-color:var(--navy);
 }
+
 .hero-logo {
   position:absolute;
   top:15px;
@@ -44,305 +69,520 @@ header {
   height:auto;
   z-index:2;
 }
+
 .hero-content {
-  max-width:900px;
-  margin:auto;
-  width:100%;
-  padding:45px 22px;
+  position:relative;
+  z-index:1;
+  max-width:1050px;
+  margin:0 auto;
+  padding:170px 24px 70px;
+  text-align:center;
 }
-.hero h1 {
-  font-size:clamp(30px,5vw,46px);
-  line-height:1.15;
-}
-.hero p {
-  color:#e0e7f0;
-  max-width:720px;
-}
-.eyebrow {
-  color:#ffb9bf;
+
+.hero-eyebrow {
+  margin:0 0 16px;
+  color:var(--pink);
   font-size:12px;
-  font-weight:bold;
-  letter-spacing:1px;
+  font-weight:700;
+  letter-spacing:2px;
 }
+
+.hero-title {
+  margin:0;
+  font-size:clamp(29px,5.5vw,58px);
+  font-weight:900;
+  line-height:1.2;
+  letter-spacing:-1px;
+  text-transform:uppercase;
+}
+
+.hero-title span {
+  display:block;
+}
+
+.hero-title .accent {
+  color:var(--pink);
+}
+
+.hero-intro {
+  max-width:760px;
+  margin:30px auto 0;
+  color:#fff;
+  font-size:clamp(14px,2vw,17px);
+  font-weight:600;
+}
+
 .hero-description {
-  max-width:720px;
-  font-size:16px;
-  line-height:1.65;
+  max-width:780px;
+  margin:17px auto 0;
+  color:#d5deeb;
+  font-size:14px;
+  font-weight:400;
+  line-height:1.9;
 }
-.hero-description strong {color:white}
+
+/* PHRASE FINALE STYLE AFFICHE */
+
+.hero-motto {
+  margin:38px auto 0;
+  max-width:760px;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.25);
+}
+
+.hero-motto span {
+  display:block;
+  font-size:clamp(18px,3vw,27px);
+  font-weight:800;
+  line-height:1.5;
+  letter-spacing:.3px;
+  color:#fff;
+}
+
+.hero-motto span:last-child {
+  color:var(--pink);
+}
+
+/* FRISE 4 ETAPES SANS CADRE */
+
+.method {
+  margin:65px auto 0;
+  max-width:1000px;
+}
+
+.method-heading {
+  margin:0 0 30px;
+  color:#fff;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.method-steps {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:20px;
+  align-items:start;
+}
+
+.method-step {
+  text-align:center;
+  min-width:0;
+  background:none;
+  border:0;
+  box-shadow:none;
+  padding:0 5px;
+  transition:transform .25s ease;
+}
+
+.method-icon {
+  width:76px;
+  height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 17px;
+  border-radius:50%;
+  background:var(--red);
+  box-shadow:0 5px 16px rgba(0,0,0,.2);
+}
+
+.method-icon svg {
+  width:39px;
+  height:39px;
+  stroke:#fff;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+.method-step h3 {
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  margin:0 0 7px;
+}
+
+.method-step p {
+  margin:0;
+  color:#d5deeb;
+  font-size:12px;
+  line-height:1.65;
+  font-weight:400;
+}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .method-step:hover {
+    transform:translateY(-5px);
+  }
+}
+
+/* ETIQUETTES */
+
 .tags {
   display:flex;
   flex-wrap:wrap;
   gap:8px;
   margin:16px 0;
 }
+
 .tag {
+  display:inline-block;
   background:#eaf0f7;
   color:#34445c;
   border-radius:20px;
   padding:6px 11px;
   font-size:12px;
-}
-.hero .tag {
-  background:#30435d;
-  color:white;
+  font-weight:500;
 }
 
-/* Cartes blanches */
-.hero-features {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:15px;
-  max-width:760px;
-  margin-top:27px;
-}
-.hero-feature {
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  background:#fff;
-  color:var(--navy);
-  border:1px solid #e1e5eb;
-  border-radius:14px;
-  padding:20px;
-  box-shadow:0 3px 12px rgba(0,0,0,.09);
-  transition:
-    transform .24s ease,
-    box-shadow .24s ease,
-    border-color .24s ease;
-}
-.hero-feature-top {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-.hero-feature-icon {
-  width:44px;
-  height:44px;
-  display:grid;
-  place-items:center;
-  background:#fbecef;
-  color:var(--red);
-  border-radius:11px;
-}
-.hero-feature-icon svg {
-  width:24px;
-  height:24px;
-  stroke:currentColor;
-  fill:none;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-.hero-feature-number {
-  color:#a1aab8;
-  font-size:12px;
-  font-weight:bold;
-}
-.hero-feature strong {
-  color:var(--navy);
-  font-size:15px;
-}
-.hero-feature p {
-  color:#657286;
-  font-size:13px;
-  line-height:1.55;
-  margin:0;
-  max-width:none;
-}
-.hero-feature::after {
-  content:"";
-  display:block;
-  width:36px;
-  height:3px;
-  border-radius:9px;
-  background:var(--red);
-  margin-top:auto;
-  transition:width .24s ease;
-}
-.hero-note {
-  max-width:760px!important;
-  margin-top:22px;
-  font-size:13px;
+.hero-tags {
+  justify-content:center;
+  margin-top:35px;
 }
 
-/* Animation au survol */
-@media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .hero-feature:hover {
-    transform:translateY(-5px);
-    box-shadow:0 12px 26px rgba(0,0,0,.22);
-    border-color:#e4b7bd;
-  }
-  .hero-feature:hover::after {
-    width:66px;
-  }
+.hero-tags .tag {
+  background:rgba(48,67,93,.85);
+  color:#fff;
 }
+
+/* CONTENU DU SITE */
 
 main {
   max-width:800px;
-  margin:auto;
-  padding:20px 15px;
+  margin:0 auto;
+  padding:24px 15px;
 }
+
 .card {
-  background:white;
+  background:#fff;
   border-radius:16px;
-  padding:24px;
-  margin-bottom:20px;
-  box-shadow:0 3px 15px #0000000b;
+  padding:25px;
+  margin-bottom:22px;
+  box-shadow:0 3px 15px rgba(0,0,0,.045);
 }
-h2 {margin-top:0}
+
+.card h2 {
+  margin-top:0;
+  color:var(--navy);
+  font-weight:800;
+}
+
+.card h3 {
+  color:var(--navy);
+  font-weight:700;
+}
+
 button {
   background:var(--red);
-  color:white;
+  color:#fff;
   border:0;
   border-radius:9px;
   padding:14px 20px;
-  font-size:15px;
-  font-weight:bold;
+  font-size:14px;
+  font-weight:700;
   cursor:pointer;
 }
-button.full {width:100%}
-button.secondary {background:var(--navy)}
+
+button:hover:not(:disabled) {
+  filter:brightness(.93);
+}
+
+button.full {
+  width:100%;
+}
+
+button.secondary {
+  background:var(--navy);
+}
+
 button:disabled {
-  opacity:.55;
+  opacity:.5;
   cursor:default;
 }
-.price {
-  font-size:37px;
-  font-weight:bold;
-  color:var(--red);
-}
-.price small {
-  font-size:16px;
-  color:#647084;
-  font-weight:normal;
-}
-.highlight {
-  background:#f2f5fa;
-  border-radius:12px;
-  padding:17px;
-  margin:18px 0;
-}
-.week {
-  border:1px solid #e1e5ec;
-  border-radius:12px;
-  padding:17px;
-  margin:20px 0;
-}
-.days {
-  display:grid;
-  grid-template-columns:repeat(5,1fr);
-  gap:5px;
-  margin:15px 0;
-}
-.day {
-  background:var(--navy);
-  color:white;
-  border-radius:7px;
-  text-align:center;
-  padding:10px 2px;
-  font-size:12px;
-}
-.day span {
-  display:block;
-  font-size:11px;
-}
-.weekend {
-  border-top:1px solid #ddd;
-  margin-top:18px;
-  padding-top:15px;
-}
-.feature {
-  display:flex;
-  gap:12px;
-  margin:20px 0;
-}
-.check {
+
+.free-label {
   color:#16803a;
-  font-size:22px;
-  font-weight:bold;
+  font-weight:800;
 }
-.feature strong {display:block}
-.feature small {
-  display:block;
-  color:#647084;
-  margin-top:4px;
+
+/* QCM */
+
+.hidden {
+  display:none !important;
 }
-.slogan {
-  text-align:center;
-  font-weight:bold;
-  font-size:17px;
-  padding:20px 5px;
-}
-.training {
-  padding:17px;
-  border:1px solid #e1e5ec;
-  border-radius:12px;
-  margin:12px 0;
-}
-.training p {
-  color:#647084;
-  font-size:14px;
-}
-.hidden {display:none}
-.option {
-  display:block;
-  border:1px solid #d6dce6;
-  border-radius:9px;
-  padding:13px;
-  margin:10px 0;
-  cursor:pointer;
-}
-.option input {margin-right:10px}
+
 .progress {
   height:9px;
   background:#e3e8f0;
   border-radius:20px;
   overflow:hidden;
 }
+
 #bar {
-  background:var(--red);
   height:100%;
   width:0;
+  background:var(--red);
+  transition:width .2s ease;
 }
+
+.option {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border:1px solid #d6dce6;
+  border-radius:9px;
+  padding:13px;
+  margin:10px 0;
+  cursor:pointer;
+}
+
+.option:hover {
+  border-color:var(--red);
+  background:#fff8f9;
+}
+
+.option input {
+  accent-color:var(--red);
+  flex-shrink:0;
+}
+
 .actions {
   display:flex;
   justify-content:space-between;
   gap:10px;
   margin-top:20px;
 }
+
 .explanation {
   background:#f2f5fa;
-  padding:14px;
+  padding:15px;
   border-radius:10px;
   margin:15px 0;
 }
-.correct {color:green}
-.wrong {color:#c62828}
+
+.explanation h3 {
+  font-size:15px;
+}
+
+.explanation p {
+  font-size:13px;
+}
+
+.correct {
+  color:#16803a;
+  font-weight:700;
+}
+
+.wrong {
+  color:#c62828;
+  font-weight:700;
+}
+
+/* PREMIUM */
+
+.price {
+  font-size:37px;
+  font-weight:800;
+  color:var(--red);
+}
+
+.price small {
+  font-size:16px;
+  font-weight:400;
+  color:var(--muted);
+}
+
+.highlight {
+  background:#f2f5fa;
+  border-radius:12px;
+  padding:17px;
+  margin:18px 0;
+}
+
+.week {
+  border:1px solid #e1e5ec;
+  border-radius:12px;
+  padding:17px;
+  margin:20px 0;
+}
+
+.days {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:5px;
+  margin:15px 0;
+}
+
+.day {
+  background:var(--navy);
+  color:#fff;
+  border-radius:7px;
+  text-align:center;
+  padding:10px 2px;
+  font-size:12px;
+  font-weight:600;
+}
+
+.day span {
+  display:block;
+  font-size:11px;
+  font-weight:400;
+}
+
+.weekend {
+  border-top:1px solid #ddd;
+  margin-top:18px;
+  padding-top:15px;
+}
+
+.feature {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  margin:20px 0;
+}
+
+.check {
+  color:#16803a;
+  font-size:22px;
+  font-weight:800;
+  line-height:1.2;
+}
+
+.feature strong {
+  display:block;
+}
+
+.feature small {
+  display:block;
+  color:var(--muted);
+  margin-top:4px;
+  font-size:12px;
+}
+
+.slogan {
+  text-align:center;
+  font-weight:700;
+  font-size:16px;
+  padding:20px 5px;
+}
+
+.training {
+  padding:17px;
+  border:1px solid #e1e5ec;
+  border-radius:12px;
+  margin:12px 0;
+}
+
+.training p {
+  color:var(--muted);
+  font-size:13px;
+}
+
 footer {
   text-align:center;
-  color:#647084;
+  color:var(--muted);
   padding:30px;
   font-size:12px;
 }
 
-/* Affichage mobile */
-@media(max-width:600px) {
-  .hero {padding-top:90px}
+/* VERSION TELEPHONE */
+
+@media(max-width:650px) {
   .hero-logo {
     width:65%;
-    left:12px;
     top:12px;
+    left:12px;
   }
-  .hero-features {
-    grid-template-columns:1fr;
+
+  .hero-content {
+    padding:135px 17px 45px;
   }
-  .hero-description {font-size:14px}
-  .hero-feature {padding:16px}
+
+  .hero-title {
+    font-size:clamp(26px,7vw,39px);
+    letter-spacing:-.5px;
+  }
+
+  .hero-eyebrow {
+    font-size:10px;
+    letter-spacing:1.5px;
+  }
+
+  .hero-intro {
+    margin-top:25px;
+    font-size:14px;
+  }
+
+  .hero-description {
+    font-size:12px;
+    line-height:1.85;
+  }
+
+  .hero-motto {
+    margin-top:30px;
+  }
+
+  .hero-motto span {
+    font-size:18px;
+  }
+
+  .method {
+    margin-top:45px;
+  }
+
+  .method-heading {
+    font-size:12px;
+    margin-bottom:24px;
+  }
+
+  .method-steps {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:18px;
+    row-gap:32px;
+  }
+
+  .method-icon {
+    width:68px;
+    height:68px;
+    margin-bottom:13px;
+  }
+
+  .method-icon svg {
+    width:34px;
+    height:34px;
+  }
+
+  .method-step h3 {
+    font-size:13px;
+  }
+
+  .method-step p {
+    font-size:11px;
+  }
+
+  .card {
+    padding:19px;
+  }
+
+  .days {
+    gap:4px;
+  }
+
+  .day {
+    font-size:11px;
+  }
 }
+
 @media(prefers-reduced-motion:reduce) {
-  .hero-feature,
-  .hero-feature::after {
+  html {
+    scroll-behavior:auto;
+  }
+
+  .method-step {
     transition:none;
   }
 }
@@ -350,176 +590,229 @@ footer {
 </head>
 
 <body>
+
 <header>
 <section class="hero">
-<img src="./logo-transparent.png"
-     alt="Objectif Caporal SPP"
-     class="hero-logo">
+
+<img
+  src="./logo-transparent.png"
+  alt="Logo Objectif Caporal SPP"
+  class="hero-logo"
+>
 
 <div class="hero-content">
-  <div class="eyebrow">
-    PRÉPARATION AU CONCOURS 2027
+
+  <p class="hero-eyebrow">
+    OBJECTIF CAPORAL SPP 2027
+  </p>
+
+  <h1 class="hero-title">
+    <span>PRÉPARE TON CONCOURS.</span>
+    <span class="accent">ATTEINS TON OBJECTIF.</span>
+  </h1>
+
+  <p class="hero-intro">
+    Le concours de caporal SPP se prépare
+    avec méthode et régularité.
+  </p>
+
+  <p class="hero-description">
+    Objectif Caporal SPP 2027 t'accompagne
+    dans tes révisions grâce à des QCM
+    inspirés des épreuves et construits
+    à partir des référentiels officiels :
+    GDO, GTO et documents SUAP.
+  </p>
+
+  <div class="hero-motto">
+    <span>ENTRAÎNE-TOI.</span>
+    <span>COMPRENDS TES ERREURS.</span>
+    <span>PROGRESSE À TON RYTHME.</span>
   </div>
 
-  <h1>Objectif Caporal SPP 2027</h1>
+  <!-- FRISE DIRECTEMENT SUR LA PHOTO -->
 
-  <div class="hero-description">
-    <p><strong>
-      Une préparation complète et structurée
-      pour réussir le concours de caporal
-      de sapeurs-pompiers professionnels.
-    </strong></p>
+  <div class="method">
 
-    <p>
-      Entraîne-toi avec des QCM inspirés des
-      épreuves du concours, élaborés à partir
-      des référentiels officiels : guides de
-      doctrine opérationnelle (GDO), guides
-      de techniques opérationnelles (GTO)
-      et autres documents de référence.
-    </p>
+    <h2 class="method-heading">
+      UNE MÉTHODE POUR PROGRESSER
+    </h2>
 
-    <p>
-      Une plateforme particulièrement adaptée
-      aux sapeurs-pompiers volontaires préparant
-      le deuxième concours externe.
-    </p>
-  </div>
+    <div class="method-steps">
 
-  <div class="hero-features">
+      <!-- ETAPE 1 -->
 
-    <div class="hero-feature">
-      <div class="hero-feature-top">
-        <span class="hero-feature-icon">
+      <div class="method-step">
+
+        <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
             <path d="M12 7v13"/>
           </svg>
-        </span>
-        <span class="hero-feature-number">01</span>
-      </div>
-      <strong>Référentiels officiels</strong>
-      <p>
-        Des QCM fondés sur les GDO, GTO
-        et documents de référence.
-      </p>
-    </div>
+        </div>
 
-    <div class="hero-feature">
-      <div class="hero-feature-top">
-        <span class="hero-feature-icon">
+        <h3>Référentiels</h3>
+
+        <p>Des bases solides</p>
+
+      </div>
+
+      <!-- ETAPE 2 -->
+
+      <div class="method-step">
+
+        <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="5" y="4" width="14" height="17" rx="2"/>
             <path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>
           </svg>
-        </span>
-        <span class="hero-feature-number">02</span>
-      </div>
-      <strong>QCM et concours blancs</strong>
-      <p>
-        Entraîne-toi avec des questions
-        inspirées des épreuves.
-      </p>
-    </div>
+        </div>
 
-    <div class="hero-feature">
-      <div class="hero-feature-top">
-        <span class="hero-feature-icon">
+        <h3>Entraînement</h3>
+
+        <p>QCM et concours blancs</p>
+
+      </div>
+
+      <!-- ETAPE 3 -->
+
+      <div class="method-step">
+
+        <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m4 12 4 4 7-8M13 16l2 2 5-6"/>
+            <path d="m4 12 4 4 7-8"/>
+            <path d="m13 16 2 2 5-6"/>
           </svg>
-        </span>
-        <span class="hero-feature-number">03</span>
-      </div>
-      <strong>Corrections expliquées</strong>
-      <p>
-        Comprends tes erreurs grâce
-        aux explications détaillées.
-      </p>
-    </div>
+        </div>
 
-    <div class="hero-feature">
-      <div class="hero-feature-top">
-        <span class="hero-feature-icon">
+        <h3>Corrections</h3>
+
+        <p>Comprendre ses erreurs</p>
+
+      </div>
+
+      <!-- ETAPE 4 -->
+
+      <div class="method-step">
+
+        <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M4 20V13M10 20V9M16 20V5M21 20H3M4 9l6-4 5 2 5-5"/>
+            <path d="M4 20V13M10 20V9M16 20V5M21 20H3"/>
+            <path d="M4 9l6-4 5 2 5-5"/>
           </svg>
-        </span>
-        <span class="hero-feature-number">04</span>
-      </div>
-      <strong>Progression régulière</strong>
-      <p>
-        Révise à ton rythme avec
-        un programme structuré.
-      </p>
-    </div>
+        </div>
 
+        <h3>Progression</h3>
+
+        <p>Avancer régulièrement</p>
+
+      </div>
+
+    </div>
   </div>
 
-  <p class="hero-note">
-    Chaque question vise à renforcer tes
-    connaissances opérationnelles en
-    s'appuyant sur les référentiels officiels.
-  </p>
-
-  <div class="tags">
+  <div class="tags hero-tags">
     <span class="tag">20 questions / jour</span>
     <span class="tag">10–15 minutes</span>
     <span class="tag">Concours blanc : 40 questions</span>
   </div>
+
 </div>
 </section>
 </header>
 
 <main>
 
+<!-- QCM GRATUIT -->
+
 <section class="card" id="discovery">
+
   <h2>QCM découverte</h2>
-  <p><strong style="color:green">GRATUIT</strong></p>
+
+  <p class="free-label">GRATUIT</p>
+
   <p>
     Teste tes connaissances avec 10 questions
     sur les différents thèmes du concours,
     sans abonnement.
   </p>
+
   <div class="tags">
     <span class="tag">10 questions</span>
     <span class="tag">Réponses multiples</span>
     <span class="tag">Corrigé final</span>
   </div>
+
   <button class="full" onclick="startQuiz()">
     Tester mes connaissances gratuitement
   </button>
+
 </section>
+
+<!-- QUESTIONS -->
 
 <section class="card hidden" id="quiz">
+
   <h2>QCM découverte</h2>
+
   <p id="counter"></p>
-  <div class="progress"><div id="bar"></div></div>
+
+  <div class="progress">
+    <div id="bar"></div>
+  </div>
+
   <h3 id="question"></h3>
+
   <p id="instruction"></p>
+
   <div id="options"></div>
+
   <div class="actions">
-    <button class="secondary"
-            id="previous"
-            onclick="previousQuestion()">
+
+    <button
+      class="secondary"
+      id="previous"
+      onclick="previousQuestion()"
+    >
       Précédent
     </button>
-    <button id="next" onclick="nextQuestion()">
+
+    <button
+      id="next"
+      onclick="nextQuestion()"
+    >
       Suivant
     </button>
+
   </div>
+
 </section>
+
+<!-- RESULTATS -->
 
 <section class="card hidden" id="results">
+
   <h2>Résultats du QCM</h2>
+
   <h3 id="score"></h3>
+
   <div id="corrections"></div>
-  <button onclick="startQuiz()">Recommencer</button>
+
+  <button onclick="startQuiz()">
+    Recommencer
+  </button>
+
 </section>
 
+<!-- PREMIUM -->
+
 <section class="card" id="premium">
+
   <h2>Abonnement Premium</h2>
-  <div class="price">5,90 € <small>/ mois</small></div>
+
+  <div class="price">
+    5,90 € <small>/ mois</small>
+  </div>
 
   <h3>
     Un petit entraînement chaque jour,
@@ -527,26 +820,52 @@ footer {
   </h3>
 
   <div class="highlight">
-    <strong>Seulement 10 à 15 minutes par jour !</strong>
+
+    <strong>
+      Seulement 10 à 15 minutes par jour !
+    </strong>
+
     <p>
       Pas besoin de passer des heures à réviser.
       Un programme court, simple et régulier
       pour progresser chaque jour, même avec
       un emploi du temps chargé.
     </p>
+
   </div>
 
   <div class="week">
+
     <h3>Ton programme de la semaine</h3>
+
     <strong>Du lundi au vendredi</strong>
-    <p>20 questions par jour — 10 à 15 minutes.</p>
+
+    <p>
+      20 questions par jour — 10 à 15 minutes.
+    </p>
 
     <div class="days">
-      <div class="day">Lun<span>20 Q</span></div>
-      <div class="day">Mar<span>20 Q</span></div>
-      <div class="day">Mer<span>20 Q</span></div>
-      <div class="day">Jeu<span>20 Q</span></div>
-      <div class="day">Ven<span>20 Q</span></div>
+
+      <div class="day">
+        Lun<span>20 Q</span>
+      </div>
+
+      <div class="day">
+        Mar<span>20 Q</span>
+      </div>
+
+      <div class="day">
+        Mer<span>20 Q</span>
+      </div>
+
+      <div class="day">
+        Jeu<span>20 Q</span>
+      </div>
+
+      <div class="day">
+        Ven<span>20 Q</span>
+      </div>
+
     </div>
 
     <p>
@@ -556,19 +875,25 @@ footer {
     </p>
 
     <div class="weekend">
+
       <h3>Le week-end</h3>
+
       <h3>Concours blanc — 40 questions</h3>
+
       <p>
         Chaque semaine, un nouveau QCM type
         concours à réaliser le samedi ou
         le dimanche, selon tes disponibilités.
       </p>
+
       <div class="tags">
         <span class="tag">Chronométré</span>
         <span class="tag">40 questions</span>
         <span class="tag">Corrigé final</span>
       </div>
+
     </div>
+
   </div>
 
   <h3>Tout ce qui est inclus</h3>
@@ -647,12 +972,17 @@ footer {
   <button class="full" disabled>
     Abonnement bientôt disponible
   </button>
+
   <p style="text-align:center;font-size:12px;color:#647084">
     Offre en préparation. Aucun paiement activé.
   </p>
+
 </section>
 
+<!-- ENTRAINEMENTS A VENIR -->
+
 <section class="card">
+
   <h2>Mes entraînements</h2>
 
   <div class="training">
@@ -678,8 +1008,11 @@ footer {
 
   <div class="training">
     <strong>Ma progression</strong>
-    <p>Scores, statistiques et points faibles.</p>
+    <p>
+      Scores, statistiques et points faibles.
+    </p>
   </div>
+
 </section>
 
 </main>
@@ -693,88 +1026,146 @@ footer {
 </footer>
 
 <script>
+
+/* BANQUE DE QUESTIONS DECOUVERTE */
+
 const questions = [
-{
-  q:"Quel numéro permet de joindre les secours d'urgence européens ?",
-  a:["15","17","112","18"],
-  good:[2],
-  why:"Le 112 est le numéro d'urgence européen."
-},
-{
-  q:"Quels éléments font partie du triangle du feu ?",
-  a:["Combustible","Comburant","Énergie d'activation","Eau"],
-  good:[0,1,2],
-  why:"Le triangle du feu comprend un combustible, un comburant et une énergie d'activation."
-},
-{
-  q:"Lors d'un bilan vital, quels paramètres doivent être évalués ?",
-  a:["Conscience","Respiration","Circulation","Profession"],
-  good:[0,1,2],
-  why:"L'évaluation des fonctions vitales porte notamment sur l'état neurologique, la respiration et la circulation."
-},
-{
-  q:"Quelle est la priorité face à une victime inconsciente qui ne respire pas normalement ?",
-  a:["Lui donner à boire","Débuter la réanimation cardio-pulmonaire","La faire marcher","Attendre sans agir"],
-  good:[1],
-  why:"Après vérification de la sécurité et alerte, une victime inconsciente sans respiration normale nécessite une RCP et un défibrillateur dès que possible."
-},
-{
-  q:"Quels dangers peuvent être présents lors d'un incendie de bâtiment ?",
-  a:["Fumées toxiques","Effondrement","Chaleur intense","Absence systématique de risque électrique"],
-  good:[0,1,2],
-  why:"Les fumées, la chaleur, les risques structurels et électriques font partie des dangers à évaluer."
-},
-{
-  q:"Quels équipements contribuent à la protection d'un intervenant en opération ?",
-  a:["Casque adapté","Gants adaptés","Tenue de protection adaptée","Chaussures de ville"],
-  good:[0,1,2],
-  why:"Les équipements de protection individuelle doivent être adaptés aux risques de l'intervention."
-},
-{
-  q:"Quel est le rôle principal du commandant des opérations de secours ?",
-  a:["Diriger les opérations de secours","Rédiger uniquement les factures","Remplacer systématiquement le maire","Assurer exclusivement le transport des victimes"],
-  good:[0],
-  why:"Le COS assure la conduite opérationnelle des secours, sous l'autorité du directeur des opérations de secours."
-},
-{
-  q:"Face à un risque électrique, quelles précautions sont pertinentes ?",
-  a:["Identifier les sources d'énergie","Respecter les distances de sécurité","Toucher un câble tombé au sol","Faire procéder à la mise hors tension par une personne habilitée"],
-  good:[0,1,3],
-  why:"Un risque électrique impose de sécuriser la zone, d'éviter tout contact et de faire intervenir les personnes compétentes."
-},
-{
-  q:"Quels signes peuvent évoquer une obstruction grave des voies aériennes ?",
-  a:["Impossibilité de parler","Toux inefficace ou absente","Impossibilité de respirer","Conversation normale"],
-  good:[0,1,2],
-  why:"Une obstruction grave peut empêcher la victime de parler, de tousser efficacement et de respirer."
-},
-{
-  q:"Quelles actions participent à la sécurité d'une intervention sur voie publique ?",
-  a:["Balisage adapté","Port des équipements haute visibilité adaptés","Évaluation des risques de circulation","Stationnement sans considération du trafic"],
-  good:[0,1,2],
-  why:"La sécurité repose notamment sur l'analyse du trafic, le balisage et les protections adaptées."
-}
+  {
+    q:"Quel numéro permet de joindre les secours d'urgence européens ?",
+    a:["15","17","112","18"],
+    good:[2],
+    why:"Le 112 est le numéro d'urgence européen."
+  },
+  {
+    q:"Quels éléments font partie du triangle du feu ?",
+    a:[
+      "Combustible",
+      "Comburant",
+      "Énergie d'activation",
+      "Eau"
+    ],
+    good:[0,1,2],
+    why:"Le triangle du feu comprend un combustible, un comburant et une énergie d'activation."
+  },
+  {
+    q:"Lors d'un bilan vital, quels paramètres doivent être évalués ?",
+    a:[
+      "Conscience",
+      "Respiration",
+      "Circulation",
+      "Profession"
+    ],
+    good:[0,1,2],
+    why:"L'évaluation des fonctions vitales porte notamment sur l'état neurologique, la respiration et la circulation."
+  },
+  {
+    q:"Quelle est la priorité face à une victime inconsciente qui ne respire pas normalement ?",
+    a:[
+      "Lui donner à boire",
+      "Débuter la réanimation cardio-pulmonaire",
+      "La faire marcher",
+      "Attendre sans agir"
+    ],
+    good:[1],
+    why:"Après vérification de la sécurité et alerte, une victime inconsciente sans respiration normale nécessite une RCP et un défibrillateur dès que possible."
+  },
+  {
+    q:"Quels dangers peuvent être présents lors d'un incendie de bâtiment ?",
+    a:[
+      "Fumées toxiques",
+      "Effondrement",
+      "Chaleur intense",
+      "Absence systématique de risque électrique"
+    ],
+    good:[0,1,2],
+    why:"Les fumées, la chaleur, les risques structurels et électriques font partie des dangers à évaluer."
+  },
+  {
+    q:"Quels équipements contribuent à la protection d'un intervenant en opération ?",
+    a:[
+      "Casque adapté",
+      "Gants adaptés",
+      "Tenue de protection adaptée",
+      "Chaussures de ville"
+    ],
+    good:[0,1,2],
+    why:"Les équipements de protection individuelle doivent être adaptés aux risques de l'intervention."
+  },
+  {
+    q:"Quel est le rôle principal du commandant des opérations de secours ?",
+    a:[
+      "Diriger les opérations de secours",
+      "Rédiger uniquement les factures",
+      "Remplacer systématiquement le maire",
+      "Assurer exclusivement le transport des victimes"
+    ],
+    good:[0],
+    why:"Le COS assure la conduite opérationnelle des secours, sous l'autorité du directeur des opérations de secours."
+  },
+  {
+    q:"Face à un risque électrique, quelles précautions sont pertinentes ?",
+    a:[
+      "Identifier les sources d'énergie",
+      "Respecter les distances de sécurité",
+      "Toucher un câble tombé au sol",
+      "Faire procéder à la mise hors tension par une personne habilitée"
+    ],
+    good:[0,1,3],
+    why:"Un risque électrique impose de sécuriser la zone, d'éviter tout contact et de faire intervenir les personnes compétentes."
+  },
+  {
+    q:"Quels signes peuvent évoquer une obstruction grave des voies aériennes ?",
+    a:[
+      "Impossibilité de parler",
+      "Toux inefficace ou absente",
+      "Impossibilité de respirer",
+      "Conversation normale"
+    ],
+    good:[0,1,2],
+    why:"Une obstruction grave peut empêcher la victime de parler, de tousser efficacement et de respirer."
+  },
+  {
+    q:"Quelles actions participent à la sécurité d'une intervention sur voie publique ?",
+    a:[
+      "Balisage adapté",
+      "Port des équipements haute visibilité adaptés",
+      "Évaluation des risques de circulation",
+      "Stationnement sans considération du trafic"
+    ],
+    good:[0,1,2],
+    why:"La sécurité repose notamment sur l'analyse du trafic, le balisage et les protections adaptées."
+  }
 ];
 
 let current=0;
 let answers=[];
 
+/* DEMARRER LE QCM */
+
 function startQuiz() {
+
   current=0;
   answers=questions.map(()=>[]);
 
   document.getElementById("discovery")
     .classList.add("hidden");
+
   document.getElementById("results")
     .classList.add("hidden");
+
   document.getElementById("quiz")
     .classList.remove("hidden");
 
   showQuestion();
-  document.getElementById("quiz").scrollIntoView();
+
+  document.getElementById("quiz")
+    .scrollIntoView({behavior:"smooth"});
 }
 
+/* AFFICHER UNE QUESTION */
+
 function showQuestion() {
+
   const q=questions[current];
 
   document.getElementById("counter").textContent=
@@ -794,16 +1185,20 @@ function showQuestion() {
   area.innerHTML="";
 
   q.a.forEach((answer,i)=>{
+
     const label=document.createElement("label");
     label.className="option";
 
     const input=document.createElement("input");
+
     input.type=q.good.length>1?"checkbox":"radio";
     input.name="answer";
     input.checked=answers[current].includes(i);
 
     input.onchange=()=>{
+
       if(q.good.length>1) {
+
         if(input.checked) {
           if(!answers[current].includes(i)) {
             answers[current].push(i);
@@ -812,14 +1207,17 @@ function showQuestion() {
           answers[current]=answers[current]
             .filter(x=>x!==i);
         }
+
       } else {
         answers[current]=[i];
       }
+
       showQuestion();
     };
 
     label.appendChild(input);
     label.appendChild(document.createTextNode(answer));
+
     area.appendChild(label);
   });
 
@@ -832,35 +1230,55 @@ function showQuestion() {
       :"Suivant";
 }
 
+/* QUESTION PRECEDENTE */
+
 function previousQuestion() {
+
   if(current>0) {
     current--;
     showQuestion();
   }
+
 }
 
+/* QUESTION SUIVANTE */
+
 function nextQuestion() {
+
   if(current<questions.length-1) {
     current++;
     showQuestion();
   } else {
     finishQuiz();
   }
+
 }
+
+/* COMPARER LES REPONSES */
 
 function sameAnswers(a,b) {
+
   return a.length===b.length &&
     a.every(x=>b.includes(x));
+
 }
 
+/* CORRIGER LE QCM */
+
 function finishQuiz() {
+
   let score=0;
+
   const area=document.getElementById("corrections");
   area.innerHTML="";
 
   questions.forEach((q,i)=>{
+
     const correct=sameAnswers(answers[i],q.good);
-    if(correct) score++;
+
+    if(correct) {
+      score++;
+    }
 
     const block=document.createElement("div");
     block.className="explanation";
@@ -877,19 +1295,24 @@ function finishQuiz() {
     block.appendChild(status);
 
     const given=document.createElement("p");
+
     given.textContent="Ta réponse : "+
       (answers[i].length
         ?answers[i].map(x=>q.a[x]).join(", ")
         :"Aucune réponse");
+
     block.appendChild(given);
 
     const expected=document.createElement("p");
+
     expected.textContent="Bonne(s) réponse(s) : "+
       q.good.map(x=>q.a[x]).join(", ");
+
     block.appendChild(expected);
 
     const explanation=document.createElement("p");
     explanation.textContent=q.why;
+
     block.appendChild(explanation);
 
     area.appendChild(block);
@@ -900,11 +1323,15 @@ function finishQuiz() {
 
   document.getElementById("quiz")
     .classList.add("hidden");
+
   document.getElementById("results")
     .classList.remove("hidden");
 
-  document.getElementById("results").scrollIntoView();
+  document.getElementById("results")
+    .scrollIntoView({behavior:"smooth"});
+
 }
+
 </script>
 
 </body>
