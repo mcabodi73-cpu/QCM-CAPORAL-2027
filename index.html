@@ -1,181 +1,410 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>QCM Caporal SPP 2027</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f3f5f8;
-      color: #17243a;
-    }
-    header {
-      background: #14243e;
-      color: white;
-      padding: 25px 18px;
-      text-align: center;
-    }
-    header h1 { margin: 0 0 10px; }
-    main { max-width: 750px; margin: auto; padding: 16px; }
-    section {
-      background: white;
-      padding: 20px;
-      margin-bottom: 16px;
-      border-radius: 12px;
-    }
-    button {
-      background: #c62828;
-      color: white;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 8px;
-      cursor: pointer;
-      margin: 5px 0;
-    }
-    .answer {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: #e9edf3;
-      color: #17243a;
-    }
-    #feedback { font-weight: bold; }
-    .price { font-size: 28px; font-weight: bold; }
-    footer { text-align: center; padding: 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QCM Caporal SPP 2027</title>
+<style>
+:root {
+  --red:#dc3545;
+  --navy:#14243e;
+  --bg:#f3f5f9;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#202938;
+  line-height:1.5;
+}
+header {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+  padding:42px 20px;
+}
+header h1 { margin:10px 0; font-size:30px; }
+header p { color:#dce5f2; }
+main { max-width:760px; margin:auto; padding:20px; }
+.card {
+  background:white;
+  padding:24px;
+  border-radius:15px;
+  margin-bottom:20px;
+  box-shadow:0 3px 12px #0000000b;
+}
+h2 { margin-top:0; }
+.price { font-size:34px; font-weight:bold; }
+.price small { font-size:16px; font-weight:normal; }
+button {
+  background:var(--red);
+  color:white;
+  border:0;
+  padding:13px 18px;
+  border-radius:9px;
+  font-size:16px;
+  cursor:pointer;
+}
+button:disabled { opacity:.5; }
+button.secondary { background:var(--navy); }
+button:focus-visible, input:focus-visible {
+  outline:3px solid #f7b731;
+}
+.feature { margin:14px 0; }
+.feature strong { display:block; }
+.feature span { color:#596578; font-size:14px; }
+.tag {
+  display:inline-block;
+  background:#eaf0f7;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:13px;
+  margin:3px;
+}
+.option {
+  display:block;
+  padding:12px;
+  margin:9px 0;
+  border:1px solid #d6dce6;
+  border-radius:8px;
+  cursor:pointer;
+}
+.option input { margin-right:9px; }
+.hidden { display:none; }
+.correct { color:#16803a; }
+.wrong { color:#c62828; }
+.explanation {
+  background:#f2f5fa;
+  padding:12px;
+  border-radius:8px;
+  margin-top:10px;
+}
+.progress {
+  height:9px;
+  background:#e3e8f0;
+  border-radius:20px;
+  overflow:hidden;
+  margin-bottom:18px;
+}
+.progress div {
+  background:var(--red);
+  height:100%;
+  transition:width .2s;
+}
+footer {
+  text-align:center;
+  color:#647084;
+  padding:25px;
+  font-size:13px;
+}
+a { color:#1764b0; }
+</style>
 </head>
 <body>
-  <header>
-    <h1>QCM Caporal SPP 2027</h1>
-    <p>Prépare ton concours de sapeur-pompier professionnel</p>
-  </header>
 
-  <main>
-    <section>
-      <h2>Bienvenue</h2>
-      <p>Révise à ton rythme avec des QCM, des fiches
-      de révision et des concours blancs.</p>
-    </section>
+<header>
+  <div>PRÉPARATION CONCOURS SPP</div>
+  <h1>QCM Caporal SPP 2027</h1>
+  <p>Entraîne-toi, progresse et prépare ton concours
+  de sapeur-pompier professionnel.</p>
+  <span class="tag">SUAP</span>
+  <span class="tag">Incendie</span>
+  <span class="tag">Opérations diverses</span>
+  <span class="tag">Sécurité</span>
+</header>
 
-    <section>
-      <h2>QCM gratuit</h2>
-      <p id="question"></p>
-      <div id="answers"></div>
-      <p id="feedback" aria-live="polite"></p>
-      <button onclick="nextQuestion()">Question suivante</button>
-    </section>
+<main>
+<section class="card" id="discovery">
+  <h2>QCM découverte gratuit</h2>
+  <p>Teste tes connaissances avec 10 questions
+  sur les différents thèmes du concours.</p>
+  <p>
+    <span class="tag">10 questions</span>
+    <span class="tag">Réponses multiples</span>
+    <span class="tag">Correction détaillée</span>
+  </p>
+  <button onclick="startQuiz()">Commencer gratuitement</button>
+</section>
 
-    <section>
-      <h2>Concours blancs</h2>
-      <p>Examens de 40 questions chronométrées.</p>
-      <p>Fonctionnalité en préparation.</p>
-    </section>
+<section class="card hidden" id="quiz">
+  <h2>QCM découverte</h2>
+  <p id="counter"></p>
+  <div class="progress"><div id="bar"></div></div>
+  <h3 id="question"></h3>
+  <p id="instruction"></p>
+  <div id="options"></div>
+  <button class="secondary" id="previous"
+    onclick="previousQuestion()">Précédent</button>
+  <button id="next" onclick="nextQuestion()">Suivant</button>
+</section>
 
-    <section>
-      <h2>Fiches de révision</h2>
-      <p>SUAP, incendie, opérations diverses,
-      sécurité et organisation des secours.</p>
-      <p>Fiches en cours d'intégration.</p>
-    </section>
+<section class="card hidden" id="results">
+  <h2>Résultats du QCM</h2>
+  <h3 id="score"></h3>
+  <div id="corrections"></div>
+  <button onclick="startQuiz()">Recommencer</button>
+</section>
 
-    <section>
-      <h2>Ma progression</h2>
-      <p id="score"></p>
-    </section>
+<section class="card" id="premium">
+  <h2>Abonnement Premium</h2>
+  <div class="price">5,90 € <small>/ mois</small></div>
+  <h3>Seulement 10 à 15 minutes par jour !</h3>
+  <p>
+    Pas besoin de passer des heures à réviser.
+    Avec seulement 20 questions quotidiennes,
+    entraîne-toi à ton rythme sur tous les thèmes
+    du concours de caporal SPP.
+  </p>
+  <p>
+    Un programme court, simple et régulier pour
+    progresser chaque jour, même avec un emploi
+    du temps chargé.
+  </p>
 
-    <section>
-      <h2>Abonnement Premium</h2>
-      <p class="price">5,90 € / mois</p>
-      <p>Sans engagement.</p>
-      <p>Accès prévu aux QCM complets, examens blancs,
-      fiches et statistiques.</p>
-      <p>Abonnements bientôt disponibles.</p>
-    </section>
-  </main>
+  <div class="feature">
+    <strong>✓ 20 questions chaque jour</strong>
+    <span>Un entraînement varié et équilibré
+    entre les thèmes du concours.</span>
+  </div>
+  <div class="feature">
+    <strong>✓ Réponses simples ou multiples</strong>
+    <span>Des questions au format concours.</span>
+  </div>
+  <div class="feature">
+    <strong>✓ Corrections détaillées</strong>
+    <span>Les bonnes réponses, des explications
+    et des liens vers les référentiels GDO,
+    GTO et SUAP lorsque disponibles.</span>
+  </div>
+  <div class="feature">
+    <strong>✓ Une fiche de révision quotidienne</strong>
+    <span>Un rappel essentiel pour progresser
+    régulièrement.</span>
+  </div>
+  <div class="feature">
+    <strong>✓ Concours blancs</strong>
+    <span>40 questions chronométrées dans
+    les conditions du concours.</span>
+  </div>
+  <div class="feature">
+    <strong>✓ Suivi de progression</strong>
+    <span>Résultats, statistiques et thèmes
+    à retravailler.</span>
+  </div>
+  <p><strong>Une préparation efficace,
+  quelques minutes chaque jour.</strong></p>
+  <button disabled>Abonnement bientôt disponible</button>
+  <p><small>Offre en préparation.
+  Aucun paiement n'est activé.</small></p>
+</section>
 
-  <footer>QCM Caporal SPP 2027 — Prototype</footer>
+<section class="card">
+  <h2>Mes entraînements</h2>
+  <h3>Entraînement quotidien</h3>
+  <p>20 questions par jour, tous thèmes mélangés.
+  Correction complète à la fin de la série.</p>
+  <p><span class="tag">10–15 minutes</span>
+  <span class="tag">Premium</span></p>
+  <hr>
+  <h3>Concours blanc</h3>
+  <p>40 questions chronométrées, avec correction
+  après la dernière question.</p>
+  <hr>
+  <h3>Fiches de révision</h3>
+  <p>Une fiche quotidienne pour revoir les
+  connaissances essentielles.</p>
+  <hr>
+  <h3>Ma progression</h3>
+  <p>Retrouve tes résultats et identifie
+  les thèmes à améliorer.</p>
+</section>
+</main>
 
-  <script>
-    const questions = [
-      {
-        q: "Quel est le numéro d'urgence européen ?",
-        choices: ["15", "17", "18", "112"],
-        correct: 3,
-        explanation: "Le 112 est le numéro d'urgence européen."
-      },
-      {
-        q: "Que signifie l'abréviation SUAP ?",
-        choices: [
-          "Secours urgent aux pompiers",
-          "Secours d'urgence aux personnes",
-          "Service unifié d'assistance publique",
-          "Surveillance urgente des accidents"
-        ],
-        correct: 1,
-        explanation: "SUAP signifie secours d'urgence aux personnes."
-      },
-      {
-        q: "Quel numéro permet d'appeler les pompiers en France ?",
-        choices: ["15", "18", "17", "114"],
-        correct: 1,
-        explanation: "Le 18 permet de joindre les sapeurs-pompiers."
-      }
-    ];
+<footer>
+  QCM Caporal SPP 2027<br>
+  Plateforme indépendante de préparation au concours.
+</footer>
 
-    let index = 0;
-    let correctCount = 0;
-    let answered = false;
+<script>
+const questions = [
+{
+ q:"Quel numéro permet de joindre les secours d'urgence européens ?",
+ a:["15","17","112","18"],
+ good:[2],
+ why:"Le 112 est le numéro d'urgence européen."
+},
+{
+ q:"Quels éléments font partie du triangle du feu ?",
+ a:["Combustible","Comburant","Énergie d'activation","Eau"],
+ good:[0,1,2],
+ why:"Le triangle du feu comprend un combustible, un comburant et une énergie d'activation."
+},
+{
+ q:"Lors d'un bilan vital, quels paramètres doivent être évalués ?",
+ a:["Conscience","Respiration","Circulation","Profession"],
+ good:[0,1,2],
+ why:"L'évaluation des fonctions vitales porte notamment sur l'état neurologique, la respiration et la circulation."
+},
+{
+ q:"Quelle est la priorité face à une victime inconsciente qui ne respire pas normalement ?",
+ a:["Lui donner à boire","Débuter la réanimation cardio-pulmonaire","La faire marcher","Attendre sans agir"],
+ good:[1],
+ why:"Après vérification de la sécurité et alerte, une victime inconsciente sans respiration normale nécessite une RCP et un défibrillateur dès que possible."
+},
+{
+ q:"Quels dangers peuvent être présents lors d'un incendie de bâtiment ?",
+ a:["Fumées toxiques","Effondrement","Chaleur intense","Absence systématique de risque électrique"],
+ good:[0,1,2],
+ why:"Les fumées, la chaleur, les risques structurels et électriques font partie des dangers à évaluer."
+},
+{
+ q:"Quels équipements contribuent à la protection d'un intervenant en opération ?",
+ a:["Casque adapté","Gants adaptés","Tenue de protection adaptée","Chaussures de ville"],
+ good:[0,1,2],
+ why:"Les équipements de protection individuelle doivent être adaptés aux risques de l'intervention."
+},
+{
+ q:"Quel est le rôle principal du commandant des opérations de secours ?",
+ a:["Diriger les opérations de secours","Rédiger uniquement les factures","Remplacer systématiquement le maire","Assurer exclusivement le transport des victimes"],
+ good:[0],
+ why:"Le COS assure la conduite opérationnelle des secours, sous l'autorité du directeur des opérations de secours."
+},
+{
+ q:"Face à un risque électrique, quelles précautions sont pertinentes ?",
+ a:["Identifier les sources d'énergie","Respecter les distances de sécurité","Toucher un câble tombé au sol","Faire procéder à la mise hors tension par une personne habilitée"],
+ good:[0,1,3],
+ why:"Un risque électrique impose de sécuriser la zone, d'éviter tout contact et de faire intervenir les personnes compétentes."
+},
+{
+ q:"Quels signes peuvent évoquer une obstruction grave des voies aériennes ?",
+ a:["Impossibilité de parler","Toux inefficace ou absente","Impossibilité de respirer","Conversation normale"],
+ good:[0,1,2],
+ why:"Une obstruction grave peut empêcher la victime de parler, de tousser efficacement et de respirer."
+},
+{
+ q:"Quelles actions participent à la sécurité d'une intervention sur voie publique ?",
+ a:["Balisage adapté","Port des équipements haute visibilité adaptés","Évaluation des risques de circulation","Stationnement sans considération du trafic"],
+ good:[0,1,2],
+ why:"La sécurité repose notamment sur l'analyse du trafic, le balisage et les protections adaptées."
+}
+];
 
-    function showQuestion() {
-      answered = false;
-      const q = questions[index];
-      document.getElementById("question").textContent = q.q;
-      document.getElementById("feedback").textContent = "";
-      const container = document.getElementById("answers");
-      container.innerHTML = "";
+let current=0;
+let answers=[];
 
-      q.choices.forEach((choice, i) => {
-        const button = document.createElement("button");
-        button.className = "answer";
-        button.textContent = String.fromCharCode(65 + i) + ". " + choice;
-        button.onclick = () => checkAnswer(i);
-        container.appendChild(button);
-      });
-      updateScore();
+function startQuiz(){
+ current=0;
+ answers=questions.map(()=>[]);
+ document.getElementById("discovery").classList.add("hidden");
+ document.getElementById("results").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+ document.getElementById("quiz").scrollIntoView();
+}
+
+function showQuestion(){
+ const q=questions[current];
+ document.getElementById("counter").textContent=
+  "Question "+(current+1)+" sur "+questions.length;
+ document.getElementById("bar").style.width=
+  ((current+1)/questions.length*100)+"%";
+ document.getElementById("question").textContent=q.q;
+ document.getElementById("instruction").textContent=
+  q.good.length>1
+  ?"Plusieurs réponses possibles."
+  :"Une seule réponse attendue.";
+
+ const area=document.getElementById("options");
+ area.innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const label=document.createElement("label");
+  label.className="option";
+  const input=document.createElement("input");
+  input.type=q.good.length>1?"checkbox":"radio";
+  input.name="answer";
+  input.checked=answers[current].includes(i);
+  input.onchange=()=>{
+   if(q.good.length>1){
+    if(input.checked){
+     answers[current].push(i);
+    }else{
+     answers[current]=answers[current].filter(x=>x!==i);
     }
+   }else{
+    answers[current]=[i];
+   }
+   showQuestion();
+  };
+  label.appendChild(input);
+  label.appendChild(document.createTextNode(answer));
+  area.appendChild(label);
+ });
+ document.getElementById("previous").disabled=current===0;
+ document.getElementById("next").textContent=
+  current===questions.length-1
+  ?"Terminer le QCM":"Suivant";
+}
 
-    function checkAnswer(choice) {
-      if (answered) return;
-      answered = true;
-      const q = questions[index];
-      const correct = choice === q.correct;
-      if (correct) correctCount++;
+function previousQuestion(){
+ if(current>0){current--;showQuestion();}
+}
 
-      document.getElementById("feedback").textContent =
-        (correct ? "Bonne réponse ! " : "Mauvaise réponse. ") +
-        q.explanation;
+function nextQuestion(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  finishQuiz();
+ }
+}
 
-      document.querySelectorAll(".answer").forEach(button => {
-        button.disabled = true;
-      });
-      updateScore();
-    }
+function sameAnswers(a,b){
+ return a.length===b.length &&
+ a.every(x=>b.includes(x));
+}
 
-    function updateScore() {
-      document.getElementById("score").textContent =
-        "Bonnes réponses : " + correctCount +
-        " / " + questions.length;
-    }
+function finishQuiz(){
+ let score=0;
+ const area=document.getElementById("corrections");
+ area.innerHTML="";
+ questions.forEach((q,i)=>{
+  const correct=sameAnswers(answers[i],q.good);
+  if(correct)score++;
+  const block=document.createElement("div");
+  block.className="explanation";
+  const title=document.createElement("h3");
+  title.textContent=(i+1)+". "+q.q;
+  block.appendChild(title);
 
-    function nextQuestion() {
-      index = (index + 1) % questions.length;
-      showQuestion();
-    }
+  const status=document.createElement("p");
+  status.className=correct?"correct":"wrong";
+  status.textContent=correct?"Bonne réponse":"Réponse incorrecte";
+  block.appendChild(status);
 
-    showQuestion();
-  </script>
+  const given=document.createElement("p");
+  given.textContent="Ta réponse : "+
+   (answers[i].length
+   ?answers[i].map(x=>q.a[x]).join(", ")
+   :"Aucune réponse");
+  block.appendChild(given);
+
+  const expected=document.createElement("p");
+  expected.textContent="Bonne(s) réponse(s) : "+
+   q.good.map(x=>q.a[x]).join(", ");
+  block.appendChild(expected);
+
+  const explanation=document.createElement("p");
+  explanation.textContent=q.why;
+  block.appendChild(explanation);
+  area.appendChild(block);
+ });
+ document.getElementById("score").textContent=
+  "Ton score : "+score+" / "+questions.length;
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("results").classList.remove("hidden");
+ document.getElementById("results").scrollIntoView();
+}
+</script>
 </body>
 </html>
