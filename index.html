@@ -3,7 +3,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Objectif Caporal SPP 2027</title>
 
 <style>
@@ -12,9 +12,7 @@
   --red:#bd2835;
   --bg:#f3f5f9;
 }
-
 * {box-sizing:border-box}
-
 body {
   margin:0;
   font-family:Arial,sans-serif;
@@ -22,84 +20,62 @@ body {
   color:#202938;
   line-height:1.5;
 }
-
 header {
-  background:var(--navy);
+  background:#020c1e;
   color:white;
 }
-
-.brand {
-  display:flex;
-  align-items:center;
-  gap:12px;
-  padding:16px 20px;
-  max-width:900px;
-  margin:auto;
-}
-
-.logo {
-  background:var(--red);
-  border-radius:10px;
-  padding:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-}
-
-.logo svg {
-  width:27px;
-  height:27px;
-  fill:white;
-}
-
-.brand small {
-  display:block;
-  color:#cbd5e1;
-}
-
 .hero {
+  position:relative;
+  padding-top:100px;
   min-height:340px;
   display:flex;
   align-items:center;
   background:
-    linear-gradient(90deg,
-      rgba(13,27,48,.95),
-      rgba(13,27,48,.55)),
-    url("casque-f1.jpg") center/cover no-repeat;
+    linear-gradient(90deg,rgba(13,27,48,.95),rgba(13,27,48,.55)),
+    url('casque-f1.jpg') center/cover no-repeat;
   background-color:var(--navy);
 }
-
+.hero-logo {
+  position:absolute;
+  top:15px;
+  left:20px;
+  width:35%;
+  max-width:550px;
+  height:auto;
+  z-index:2;
+}
 .hero-content {
   max-width:900px;
   margin:auto;
   width:100%;
   padding:45px 22px;
 }
-
 .hero h1 {
   font-size:clamp(30px,5vw,46px);
   line-height:1.15;
 }
-
 .hero p {
   color:#e0e7f0;
-  max-width:500px;
+  max-width:720px;
 }
-
 .eyebrow {
   color:#ffb9bf;
   font-size:12px;
   font-weight:bold;
   letter-spacing:1px;
 }
-
+.hero-description {
+  max-width:720px;
+  font-size:16px;
+  line-height:1.65;
+}
+.hero-description strong {color:white}
 .tags {
   display:flex;
   flex-wrap:wrap;
   gap:8px;
   margin:16px 0;
 }
-
 .tag {
   background:#eaf0f7;
   color:#34445c;
@@ -107,10 +83,99 @@ header {
   padding:6px 11px;
   font-size:12px;
 }
-
 .hero .tag {
   background:#30435d;
   color:white;
+}
+
+/* Cartes blanches */
+.hero-features {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:15px;
+  max-width:760px;
+  margin-top:27px;
+}
+.hero-feature {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  background:#fff;
+  color:var(--navy);
+  border:1px solid #e1e5eb;
+  border-radius:14px;
+  padding:20px;
+  box-shadow:0 3px 12px rgba(0,0,0,.09);
+  transition:
+    transform .24s ease,
+    box-shadow .24s ease,
+    border-color .24s ease;
+}
+.hero-feature-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+.hero-feature-icon {
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  background:#fbecef;
+  color:var(--red);
+  border-radius:11px;
+}
+.hero-feature-icon svg {
+  width:24px;
+  height:24px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.hero-feature-number {
+  color:#a1aab8;
+  font-size:12px;
+  font-weight:bold;
+}
+.hero-feature strong {
+  color:var(--navy);
+  font-size:15px;
+}
+.hero-feature p {
+  color:#657286;
+  font-size:13px;
+  line-height:1.55;
+  margin:0;
+  max-width:none;
+}
+.hero-feature::after {
+  content:"";
+  display:block;
+  width:36px;
+  height:3px;
+  border-radius:9px;
+  background:var(--red);
+  margin-top:auto;
+  transition:width .24s ease;
+}
+.hero-note {
+  max-width:760px!important;
+  margin-top:22px;
+  font-size:13px;
+}
+
+/* Animation au survol */
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .hero-feature:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 26px rgba(0,0,0,.22);
+    border-color:#e4b7bd;
+  }
+  .hero-feature:hover::after {
+    width:66px;
+  }
 }
 
 main {
@@ -118,7 +183,6 @@ main {
   margin:auto;
   padding:20px 15px;
 }
-
 .card {
   background:white;
   border-radius:16px;
@@ -126,9 +190,7 @@ main {
   margin-bottom:20px;
   box-shadow:0 3px 15px #0000000b;
 }
-
 h2 {margin-top:0}
-
 button {
   background:var(--red);
   color:white;
@@ -139,44 +201,40 @@ button {
   font-weight:bold;
   cursor:pointer;
 }
-
 button.full {width:100%}
 button.secondary {background:var(--navy)}
-button:disabled {opacity:.55;cursor:default}
-
+button:disabled {
+  opacity:.55;
+  cursor:default;
+}
 .price {
   font-size:37px;
   font-weight:bold;
   color:var(--red);
 }
-
 .price small {
   font-size:16px;
   color:#647084;
   font-weight:normal;
 }
-
 .highlight {
   background:#f2f5fa;
   border-radius:12px;
   padding:17px;
   margin:18px 0;
 }
-
 .week {
   border:1px solid #e1e5ec;
   border-radius:12px;
   padding:17px;
   margin:20px 0;
 }
-
 .days {
   display:grid;
   grid-template-columns:repeat(5,1fr);
   gap:5px;
   margin:15px 0;
 }
-
 .day {
   background:var(--navy);
   color:white;
@@ -185,59 +243,48 @@ button:disabled {opacity:.55;cursor:default}
   padding:10px 2px;
   font-size:12px;
 }
-
 .day span {
   display:block;
   font-size:11px;
 }
-
 .weekend {
   border-top:1px solid #ddd;
   margin-top:18px;
   padding-top:15px;
 }
-
 .feature {
   display:flex;
   gap:12px;
   margin:20px 0;
 }
-
 .check {
   color:#16803a;
   font-size:22px;
   font-weight:bold;
 }
-
 .feature strong {display:block}
-
 .feature small {
   display:block;
   color:#647084;
   margin-top:4px;
 }
-
 .slogan {
   text-align:center;
   font-weight:bold;
   font-size:17px;
   padding:20px 5px;
 }
-
 .training {
   padding:17px;
   border:1px solid #e1e5ec;
   border-radius:12px;
   margin:12px 0;
 }
-
 .training p {
   color:#647084;
   font-size:14px;
 }
-
 .hidden {display:none}
-
 .option {
   display:block;
   border:1px solid #d6dce6;
@@ -246,39 +293,32 @@ button:disabled {opacity:.55;cursor:default}
   margin:10px 0;
   cursor:pointer;
 }
-
 .option input {margin-right:10px}
-
 .progress {
   height:9px;
   background:#e3e8f0;
   border-radius:20px;
   overflow:hidden;
 }
-
 #bar {
   background:var(--red);
   height:100%;
   width:0;
 }
-
 .actions {
   display:flex;
   justify-content:space-between;
   gap:10px;
   margin-top:20px;
 }
-
 .explanation {
   background:#f2f5fa;
   padding:14px;
   border-radius:10px;
   margin:15px 0;
 }
-
 .correct {color:green}
 .wrong {color:#c62828}
-
 footer {
   text-align:center;
   color:#647084;
@@ -286,197 +326,148 @@ footer {
   font-size:12px;
 }
 
-/* Logo sur la photo */
-
-.hero {
-  position:relative;
-  padding-top:100px;
-}
-
-.hero-logo {
-  position:absolute;
-  top:15px;
-  left:20px;
-  width:35%;
-  max-width:550px;
-  height:auto;
-  z-index:2;
-}
-
-/* Nouvelle présentation */
-
-.hero-description {
-  max-width:720px;
-  color:#e0e7f0;
-  font-size:16px;
-  line-height:1.65;
-}
-
-.hero-description p {
-  max-width:720px;
-}
-
-.hero-description strong {
-  color:white;
-}
-
-.hero-features {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:12px;
-  margin-top:25px;
-  max-width:760px;
-}
-
-.hero-feature {
-  background:rgba(39,59,86,.94);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:12px;
-  padding:17px;
-}
-
-.hero-feature strong {
-  display:block;
-  color:white;
-  font-size:15px;
-  margin-bottom:6px;
-}
-
-.hero-feature p {
-  margin:0;
-  color:#d5deeb;
-  font-size:13px;
-  line-height:1.5;
-  max-width:none;
-}
-
-.hero-note {
-  max-width:760px !important;
-  margin-top:22px;
-  color:#e0e7f0;
-  font-size:13px;
-}
-
-@media (max-width:600px) {
-  .hero {
-    padding-top:90px;
-  }
-
+/* Affichage mobile */
+@media(max-width:600px) {
+  .hero {padding-top:90px}
   .hero-logo {
     width:65%;
     left:12px;
     top:12px;
   }
-
   .hero-features {
     grid-template-columns:1fr;
   }
-
-  .hero-description {
-    font-size:14px;
-  }
-
-  .hero-feature {
-    padding:14px;
+  .hero-description {font-size:14px}
+  .hero-feature {padding:16px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-feature,
+  .hero-feature::after {
+    transition:none;
   }
 }
 </style>
 </head>
 
 <body>
-
-<header style="background-color:#020c1e;">
+<header>
 <section class="hero">
+<img src="./logo-transparent.png"
+     alt="Objectif Caporal SPP"
+     class="hero-logo">
 
-  <img
-    src="./logo-transparent.png"
-    alt="Objectif Caporal SPP"
-    class="hero-logo">
+<div class="hero-content">
+  <div class="eyebrow">
+    PRÉPARATION AU CONCOURS 2027
+  </div>
 
-  <div class="hero-content">
+  <h1>Objectif Caporal SPP 2027</h1>
 
-    <div class="eyebrow">
-      PRÉPARATION AU CONCOURS 2027
-    </div>
+  <div class="hero-description">
+    <p><strong>
+      Une préparation complète et structurée
+      pour réussir le concours de caporal
+      de sapeurs-pompiers professionnels.
+    </strong></p>
 
-    <h1>Objectif Caporal SPP 2027</h1>
-
-    <div class="hero-description">
-
-      <p>
-        <strong>
-          Une préparation complète et structurée
-          pour réussir le concours de caporal
-          de sapeurs-pompiers professionnels.
-        </strong>
-      </p>
-
-      <p>
-        Entraîne-toi avec des QCM inspirés des
-        épreuves du concours, élaborés à partir
-        des référentiels officiels :
-        guides de doctrine opérationnelle (GDO),
-        guides de techniques opérationnelles (GTO)
-        et autres documents de référence.
-      </p>
-
-      <p>
-        Une plateforme particulièrement adaptée
-        aux sapeurs-pompiers volontaires préparant
-        le deuxième concours externe.
-      </p>
-
-    </div>
-
-    <div class="hero-features">
-
-      <div class="hero-feature">
-        <strong>📚 Référentiels officiels</strong>
-        <p>
-          Des contenus fondés sur les documents
-          de référence des sapeurs-pompiers.
-        </p>
-      </div>
-
-      <div class="hero-feature">
-        <strong>📝 QCM et concours blancs</strong>
-        <p>
-          Des exercices inspirés des épreuves
-          pour tester tes connaissances.
-        </p>
-      </div>
-
-      <div class="hero-feature">
-        <strong>✓ Corrections expliquées</strong>
-        <p>
-          Des explications claires et des références
-          documentaires lorsqu'elles sont disponibles.
-        </p>
-      </div>
-
-      <div class="hero-feature">
-        <strong>📈 Progression régulière</strong>
-        <p>
-          Un entraînement quotidien, des fiches
-          de révision et un suivi de progression.
-        </p>
-      </div>
-
-    </div>
-
-    <p class="hero-note">
-      Chaque question vise à renforcer tes
-      connaissances opérationnelles en s'appuyant
-      sur les référentiels officiels.
+    <p>
+      Entraîne-toi avec des QCM inspirés des
+      épreuves du concours, élaborés à partir
+      des référentiels officiels : guides de
+      doctrine opérationnelle (GDO), guides
+      de techniques opérationnelles (GTO)
+      et autres documents de référence.
     </p>
 
-    <div class="tags">
-      <span class="tag">20 questions / jour</span>
-      <span class="tag">10–15 minutes</span>
-      <span class="tag">Concours blanc : 40 questions</span>
+    <p>
+      Une plateforme particulièrement adaptée
+      aux sapeurs-pompiers volontaires préparant
+      le deuxième concours externe.
+    </p>
+  </div>
+
+  <div class="hero-features">
+
+    <div class="hero-feature">
+      <div class="hero-feature-top">
+        <span class="hero-feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7v13"/>
+          </svg>
+        </span>
+        <span class="hero-feature-number">01</span>
+      </div>
+      <strong>Référentiels officiels</strong>
+      <p>
+        Des QCM fondés sur les GDO, GTO
+        et documents de référence.
+      </p>
+    </div>
+
+    <div class="hero-feature">
+      <div class="hero-feature-top">
+        <span class="hero-feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="5" y="4" width="14" height="17" rx="2"/>
+            <path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>
+          </svg>
+        </span>
+        <span class="hero-feature-number">02</span>
+      </div>
+      <strong>QCM et concours blancs</strong>
+      <p>
+        Entraîne-toi avec des questions
+        inspirées des épreuves.
+      </p>
+    </div>
+
+    <div class="hero-feature">
+      <div class="hero-feature-top">
+        <span class="hero-feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m4 12 4 4 7-8M13 16l2 2 5-6"/>
+          </svg>
+        </span>
+        <span class="hero-feature-number">03</span>
+      </div>
+      <strong>Corrections expliquées</strong>
+      <p>
+        Comprends tes erreurs grâce
+        aux explications détaillées.
+      </p>
+    </div>
+
+    <div class="hero-feature">
+      <div class="hero-feature-top">
+        <span class="hero-feature-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20V13M10 20V9M16 20V5M21 20H3M4 9l6-4 5 2 5-5"/>
+          </svg>
+        </span>
+        <span class="hero-feature-number">04</span>
+      </div>
+      <strong>Progression régulière</strong>
+      <p>
+        Révise à ton rythme avec
+        un programme structuré.
+      </p>
     </div>
 
   </div>
+
+  <p class="hero-note">
+    Chaque question vise à renforcer tes
+    connaissances opérationnelles en
+    s'appuyant sur les référentiels officiels.
+  </p>
+
+  <div class="tags">
+    <span class="tag">20 questions / jour</span>
+    <span class="tag">10–15 minutes</span>
+    <span class="tag">Concours blanc : 40 questions</span>
+  </div>
+</div>
 </section>
 </header>
 
@@ -484,21 +475,17 @@ footer {
 
 <section class="card" id="discovery">
   <h2>QCM découverte</h2>
-
   <p><strong style="color:green">GRATUIT</strong></p>
-
   <p>
     Teste tes connaissances avec 10 questions
     sur les différents thèmes du concours,
     sans abonnement.
   </p>
-
   <div class="tags">
     <span class="tag">10 questions</span>
     <span class="tag">Réponses multiples</span>
     <span class="tag">Corrigé final</span>
   </div>
-
   <button class="full" onclick="startQuiz()">
     Tester mes connaissances gratuitement
   </button>
@@ -507,24 +494,17 @@ footer {
 <section class="card hidden" id="quiz">
   <h2>QCM découverte</h2>
   <p id="counter"></p>
-
-  <div class="progress">
-    <div id="bar"></div>
-  </div>
-
+  <div class="progress"><div id="bar"></div></div>
   <h3 id="question"></h3>
   <p id="instruction"></p>
   <div id="options"></div>
-
   <div class="actions">
     <button class="secondary"
-      id="previous"
-      onclick="previousQuestion()">
+            id="previous"
+            onclick="previousQuestion()">
       Précédent
     </button>
-
-    <button id="next"
-      onclick="nextQuestion()">
+    <button id="next" onclick="nextQuestion()">
       Suivant
     </button>
   </div>
@@ -534,19 +514,12 @@ footer {
   <h2>Résultats du QCM</h2>
   <h3 id="score"></h3>
   <div id="corrections"></div>
-
-  <button onclick="startQuiz()">
-    Recommencer
-  </button>
+  <button onclick="startQuiz()">Recommencer</button>
 </section>
 
 <section class="card" id="premium">
-
   <h2>Abonnement Premium</h2>
-
-  <div class="price">
-    5,90 € <small>/ mois</small>
-  </div>
+  <div class="price">5,90 € <small>/ mois</small></div>
 
   <h3>
     Un petit entraînement chaque jour,
@@ -554,10 +527,7 @@ footer {
   </h3>
 
   <div class="highlight">
-    <strong>
-      Seulement 10 à 15 minutes par jour !
-    </strong>
-
+    <strong>Seulement 10 à 15 minutes par jour !</strong>
     <p>
       Pas besoin de passer des heures à réviser.
       Un programme court, simple et régulier
@@ -568,7 +538,6 @@ footer {
 
   <div class="week">
     <h3>Ton programme de la semaine</h3>
-
     <strong>Du lundi au vendredi</strong>
     <p>20 questions par jour — 10 à 15 minutes.</p>
 
@@ -589,13 +558,11 @@ footer {
     <div class="weekend">
       <h3>Le week-end</h3>
       <h3>Concours blanc — 40 questions</h3>
-
       <p>
         Chaque semaine, un nouveau QCM type
-        concours à réaliser le samedi ou le
-        dimanche, selon tes disponibilités.
+        concours à réaliser le samedi ou
+        le dimanche, selon tes disponibilités.
       </p>
-
       <div class="tags">
         <span class="tag">Chronométré</span>
         <span class="tag">40 questions</span>
@@ -680,11 +647,9 @@ footer {
   <button class="full" disabled>
     Abonnement bientôt disponible
   </button>
-
   <p style="text-align:center;font-size:12px;color:#647084">
     Offre en préparation. Aucun paiement activé.
   </p>
-
 </section>
 
 <section class="card">
@@ -708,16 +673,12 @@ footer {
 
   <div class="training">
     <strong>Fiche de révision quotidienne</strong>
-    <p>
-      L'essentiel à retenir chaque jour.
-    </p>
+    <p>L'essentiel à retenir chaque jour.</p>
   </div>
 
   <div class="training">
     <strong>Ma progression</strong>
-    <p>
-      Scores, statistiques et points faibles.
-    </p>
+    <p>Scores, statistiques et points faibles.</p>
   </div>
 </section>
 
@@ -732,207 +693,217 @@ footer {
 </footer>
 
 <script>
-const questions=[
+const questions = [
 {
- q:"Quel numéro permet de joindre les secours d'urgence européens ?",
- a:["15","17","112","18"],
- good:[2],
- why:"Le 112 est le numéro d'urgence européen."
+  q:"Quel numéro permet de joindre les secours d'urgence européens ?",
+  a:["15","17","112","18"],
+  good:[2],
+  why:"Le 112 est le numéro d'urgence européen."
 },
 {
- q:"Quels éléments font partie du triangle du feu ?",
- a:["Combustible","Comburant","Énergie d'activation","Eau"],
- good:[0,1,2],
- why:"Le triangle du feu comprend un combustible, un comburant et une énergie d'activation."
+  q:"Quels éléments font partie du triangle du feu ?",
+  a:["Combustible","Comburant","Énergie d'activation","Eau"],
+  good:[0,1,2],
+  why:"Le triangle du feu comprend un combustible, un comburant et une énergie d'activation."
 },
 {
- q:"Lors d'un bilan vital, quels paramètres doivent être évalués ?",
- a:["Conscience","Respiration","Circulation","Profession"],
- good:[0,1,2],
- why:"L'évaluation des fonctions vitales porte notamment sur l'état neurologique, la respiration et la circulation."
+  q:"Lors d'un bilan vital, quels paramètres doivent être évalués ?",
+  a:["Conscience","Respiration","Circulation","Profession"],
+  good:[0,1,2],
+  why:"L'évaluation des fonctions vitales porte notamment sur l'état neurologique, la respiration et la circulation."
 },
 {
- q:"Quelle est la priorité face à une victime inconsciente qui ne respire pas normalement ?",
- a:["Lui donner à boire","Débuter la réanimation cardio-pulmonaire","La faire marcher","Attendre sans agir"],
- good:[1],
- why:"Après vérification de la sécurité et alerte, une victime inconsciente sans respiration normale nécessite une RCP et un défibrillateur dès que possible."
+  q:"Quelle est la priorité face à une victime inconsciente qui ne respire pas normalement ?",
+  a:["Lui donner à boire","Débuter la réanimation cardio-pulmonaire","La faire marcher","Attendre sans agir"],
+  good:[1],
+  why:"Après vérification de la sécurité et alerte, une victime inconsciente sans respiration normale nécessite une RCP et un défibrillateur dès que possible."
 },
 {
- q:"Quels dangers peuvent être présents lors d'un incendie de bâtiment ?",
- a:["Fumées toxiques","Effondrement","Chaleur intense","Absence systématique de risque électrique"],
- good:[0,1,2],
- why:"Les fumées, la chaleur, les risques structurels et électriques font partie des dangers à évaluer."
+  q:"Quels dangers peuvent être présents lors d'un incendie de bâtiment ?",
+  a:["Fumées toxiques","Effondrement","Chaleur intense","Absence systématique de risque électrique"],
+  good:[0,1,2],
+  why:"Les fumées, la chaleur, les risques structurels et électriques font partie des dangers à évaluer."
 },
 {
- q:"Quels équipements contribuent à la protection d'un intervenant en opération ?",
- a:["Casque adapté","Gants adaptés","Tenue de protection adaptée","Chaussures de ville"],
- good:[0,1,2],
- why:"Les équipements de protection individuelle doivent être adaptés aux risques de l'intervention."
+  q:"Quels équipements contribuent à la protection d'un intervenant en opération ?",
+  a:["Casque adapté","Gants adaptés","Tenue de protection adaptée","Chaussures de ville"],
+  good:[0,1,2],
+  why:"Les équipements de protection individuelle doivent être adaptés aux risques de l'intervention."
 },
 {
- q:"Quel est le rôle principal du commandant des opérations de secours ?",
- a:["Diriger les opérations de secours","Rédiger uniquement les factures","Remplacer systématiquement le maire","Assurer exclusivement le transport des victimes"],
- good:[0],
- why:"Le COS assure la conduite opérationnelle des secours, sous l'autorité du directeur des opérations de secours."
+  q:"Quel est le rôle principal du commandant des opérations de secours ?",
+  a:["Diriger les opérations de secours","Rédiger uniquement les factures","Remplacer systématiquement le maire","Assurer exclusivement le transport des victimes"],
+  good:[0],
+  why:"Le COS assure la conduite opérationnelle des secours, sous l'autorité du directeur des opérations de secours."
 },
 {
- q:"Face à un risque électrique, quelles précautions sont pertinentes ?",
- a:["Identifier les sources d'énergie","Respecter les distances de sécurité","Toucher un câble tombé au sol","Faire procéder à la mise hors tension par une personne habilitée"],
- good:[0,1,3],
- why:"Un risque électrique impose de sécuriser la zone, d'éviter tout contact et de faire intervenir les personnes compétentes."
+  q:"Face à un risque électrique, quelles précautions sont pertinentes ?",
+  a:["Identifier les sources d'énergie","Respecter les distances de sécurité","Toucher un câble tombé au sol","Faire procéder à la mise hors tension par une personne habilitée"],
+  good:[0,1,3],
+  why:"Un risque électrique impose de sécuriser la zone, d'éviter tout contact et de faire intervenir les personnes compétentes."
 },
 {
- q:"Quels signes peuvent évoquer une obstruction grave des voies aériennes ?",
- a:["Impossibilité de parler","Toux inefficace ou absente","Impossibilité de respirer","Conversation normale"],
- good:[0,1,2],
- why:"Une obstruction grave peut empêcher la victime de parler, de tousser efficacement et de respirer."
+  q:"Quels signes peuvent évoquer une obstruction grave des voies aériennes ?",
+  a:["Impossibilité de parler","Toux inefficace ou absente","Impossibilité de respirer","Conversation normale"],
+  good:[0,1,2],
+  why:"Une obstruction grave peut empêcher la victime de parler, de tousser efficacement et de respirer."
 },
 {
- q:"Quelles actions participent à la sécurité d'une intervention sur voie publique ?",
- a:["Balisage adapté","Port des équipements haute visibilité adaptés","Évaluation des risques de circulation","Stationnement sans considération du trafic"],
- good:[0,1,2],
- why:"La sécurité repose notamment sur l'analyse du trafic, le balisage et les protections adaptées."
+  q:"Quelles actions participent à la sécurité d'une intervention sur voie publique ?",
+  a:["Balisage adapté","Port des équipements haute visibilité adaptés","Évaluation des risques de circulation","Stationnement sans considération du trafic"],
+  good:[0,1,2],
+  why:"La sécurité repose notamment sur l'analyse du trafic, le balisage et les protections adaptées."
 }
 ];
 
 let current=0;
 let answers=[];
 
-function startQuiz(){
- current=0;
- answers=questions.map(()=>[]);
+function startQuiz() {
+  current=0;
+  answers=questions.map(()=>[]);
 
- document.getElementById("discovery").classList.add("hidden");
- document.getElementById("results").classList.add("hidden");
- document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("discovery")
+    .classList.add("hidden");
+  document.getElementById("results")
+    .classList.add("hidden");
+  document.getElementById("quiz")
+    .classList.remove("hidden");
 
- showQuestion();
- document.getElementById("quiz").scrollIntoView();
-}
-
-function showQuestion(){
- const q=questions[current];
-
- document.getElementById("counter").textContent=
-  "Question "+(current+1)+" sur "+questions.length;
-
- document.getElementById("bar").style.width=
-  ((current+1)/questions.length*100)+"%";
-
- document.getElementById("question").textContent=q.q;
-
- document.getElementById("instruction").textContent=
-  q.good.length>1
-  ?"Plusieurs réponses possibles."
-  :"Une seule réponse attendue.";
-
- const area=document.getElementById("options");
- area.innerHTML="";
-
- q.a.forEach((answer,i)=>{
-  const label=document.createElement("label");
-  label.className="option";
-
-  const input=document.createElement("input");
-  input.type=q.good.length>1?"checkbox":"radio";
-  input.name="answer";
-  input.checked=answers[current].includes(i);
-
-  input.onchange=()=>{
-   if(q.good.length>1){
-    if(input.checked){
-     if(!answers[current].includes(i)){
-      answers[current].push(i);
-     }
-    }else{
-     answers[current]=answers[current].filter(x=>x!==i);
-    }
-   }else{
-    answers[current]=[i];
-   }
-   showQuestion();
-  };
-
-  label.appendChild(input);
-  label.appendChild(document.createTextNode(answer));
-  area.appendChild(label);
- });
-
- document.getElementById("previous").disabled=current===0;
-
- document.getElementById("next").textContent=
-  current===questions.length-1
-  ?"Terminer le QCM":"Suivant";
-}
-
-function previousQuestion(){
- if(current>0){
-  current--;
   showQuestion();
- }
+  document.getElementById("quiz").scrollIntoView();
 }
 
-function nextQuestion(){
- if(current<questions.length-1){
-  current++;
-  showQuestion();
- }else{
-  finishQuiz();
- }
+function showQuestion() {
+  const q=questions[current];
+
+  document.getElementById("counter").textContent=
+    "Question "+(current+1)+" sur "+questions.length;
+
+  document.getElementById("bar").style.width=
+    ((current+1)/questions.length*100)+"%";
+
+  document.getElementById("question").textContent=q.q;
+
+  document.getElementById("instruction").textContent=
+    q.good.length>1
+      ?"Plusieurs réponses possibles."
+      :"Une seule réponse attendue.";
+
+  const area=document.getElementById("options");
+  area.innerHTML="";
+
+  q.a.forEach((answer,i)=>{
+    const label=document.createElement("label");
+    label.className="option";
+
+    const input=document.createElement("input");
+    input.type=q.good.length>1?"checkbox":"radio";
+    input.name="answer";
+    input.checked=answers[current].includes(i);
+
+    input.onchange=()=>{
+      if(q.good.length>1) {
+        if(input.checked) {
+          if(!answers[current].includes(i)) {
+            answers[current].push(i);
+          }
+        } else {
+          answers[current]=answers[current]
+            .filter(x=>x!==i);
+        }
+      } else {
+        answers[current]=[i];
+      }
+      showQuestion();
+    };
+
+    label.appendChild(input);
+    label.appendChild(document.createTextNode(answer));
+    area.appendChild(label);
+  });
+
+  document.getElementById("previous").disabled=
+    current===0;
+
+  document.getElementById("next").textContent=
+    current===questions.length-1
+      ?"Terminer le QCM"
+      :"Suivant";
 }
 
-function sameAnswers(a,b){
- return a.length===b.length &&
- a.every(x=>b.includes(x));
+function previousQuestion() {
+  if(current>0) {
+    current--;
+    showQuestion();
+  }
 }
 
-function finishQuiz(){
- let score=0;
- const area=document.getElementById("corrections");
- area.innerHTML="";
+function nextQuestion() {
+  if(current<questions.length-1) {
+    current++;
+    showQuestion();
+  } else {
+    finishQuiz();
+  }
+}
 
- questions.forEach((q,i)=>{
-  const correct=sameAnswers(answers[i],q.good);
-  if(correct)score++;
+function sameAnswers(a,b) {
+  return a.length===b.length &&
+    a.every(x=>b.includes(x));
+}
 
-  const block=document.createElement("div");
-  block.className="explanation";
+function finishQuiz() {
+  let score=0;
+  const area=document.getElementById("corrections");
+  area.innerHTML="";
 
-  const title=document.createElement("h3");
-  title.textContent=(i+1)+". "+q.q;
-  block.appendChild(title);
+  questions.forEach((q,i)=>{
+    const correct=sameAnswers(answers[i],q.good);
+    if(correct) score++;
 
-  const status=document.createElement("p");
-  status.className=correct?"correct":"wrong";
-  status.textContent=correct
-   ?"Bonne réponse":"Réponse incorrecte";
-  block.appendChild(status);
+    const block=document.createElement("div");
+    block.className="explanation";
 
-  const given=document.createElement("p");
-  given.textContent="Ta réponse : "+
-   (answers[i].length
-   ?answers[i].map(x=>q.a[x]).join(", ")
-   :"Aucune réponse");
-  block.appendChild(given);
+    const title=document.createElement("h3");
+    title.textContent=(i+1)+". "+q.q;
+    block.appendChild(title);
 
-  const expected=document.createElement("p");
-  expected.textContent="Bonne(s) réponse(s) : "+
-   q.good.map(x=>q.a[x]).join(", ");
-  block.appendChild(expected);
+    const status=document.createElement("p");
+    status.className=correct?"correct":"wrong";
+    status.textContent=correct
+      ?"Bonne réponse"
+      :"Réponse incorrecte";
+    block.appendChild(status);
 
-  const explanation=document.createElement("p");
-  explanation.textContent=q.why;
-  block.appendChild(explanation);
+    const given=document.createElement("p");
+    given.textContent="Ta réponse : "+
+      (answers[i].length
+        ?answers[i].map(x=>q.a[x]).join(", ")
+        :"Aucune réponse");
+    block.appendChild(given);
 
-  area.appendChild(block);
- });
+    const expected=document.createElement("p");
+    expected.textContent="Bonne(s) réponse(s) : "+
+      q.good.map(x=>q.a[x]).join(", ");
+    block.appendChild(expected);
 
- document.getElementById("score").textContent=
-  "Ton score : "+score+" / "+questions.length;
+    const explanation=document.createElement("p");
+    explanation.textContent=q.why;
+    block.appendChild(explanation);
 
- document.getElementById("quiz").classList.add("hidden");
- document.getElementById("results").classList.remove("hidden");
- document.getElementById("results").scrollIntoView();
+    area.appendChild(block);
+  });
+
+  document.getElementById("score").textContent=
+    "Ton score : "+score+" / "+questions.length;
+
+  document.getElementById("quiz")
+    .classList.add("hidden");
+  document.getElementById("results")
+    .classList.remove("hidden");
+
+  document.getElementById("results").scrollIntoView();
 }
 </script>
 
