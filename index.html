@@ -284,10 +284,7 @@ button {
   font-size:14px;
   font-weight:700;
   cursor:pointer;
-}
-
-button:hover:not(:disabled) {
-  filter:brightness(.93);
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
 }
 
 button.full {
@@ -301,6 +298,19 @@ button.secondary {
 button:disabled {
   opacity:.5;
   cursor:default;
+}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  button:hover:not(:disabled) {
+    transform:translateY(-3px);
+    box-shadow:0 8px 18px rgba(20,36,62,.19);
+    filter:brightness(1.05);
+  }
+}
+
+button:focus-visible {
+  outline:3px solid #ffbd52;
+  outline-offset:3px;
 }
 
 .free-label {
@@ -381,94 +391,255 @@ button:disabled {
   font-weight:700;
 }
 
-/* PREMIUM */
+/* NOUVELLE CARTE PREMIUM */
 
-.price {
-  font-size:37px;
-  font-weight:800;
-  color:var(--red);
+#premium {
+  background:transparent;
+  padding:0;
+  box-shadow:none;
 }
 
-.price small {
-  font-size:16px;
-  font-weight:400;
-  color:var(--muted);
-}
-
-.highlight {
-  background:#f2f5fa;
-  border-radius:12px;
-  padding:17px;
-  margin:18px 0;
-}
-
-.week {
-  border:1px solid #e1e5ec;
-  border-radius:12px;
-  padding:17px;
-  margin:20px 0;
-}
-
-.days {
-  display:grid;
-  grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:5px;
-  margin:15px 0;
-}
-
-.day {
-  background:var(--navy);
+.premium-banner {
+  position:relative;
+  min-height:340px;
+  overflow:hidden;
+  border-radius:16px;
+  background:#102744;
   color:#fff;
-  border-radius:7px;
+  margin-bottom:20px;
+  box-shadow:0 4px 16px rgba(20,36,62,.13);
+}
+
+.premium-photo {
+  position:absolute;
+  inset:0 0 0 auto;
+  width:47%;
+  background:
+    url("./premium-pompier.jpg")
+    45% center/cover no-repeat;
+  opacity:.94;
+}
+
+.premium-banner-copy {
+  position:relative;
+  z-index:1;
+  padding:25px 26px;
+  background:linear-gradient(
+    90deg,
+    #102744 0%,
+    #102744 49%,
+    rgba(16,39,68,.93) 67%,
+    rgba(16,39,68,.16) 100%
+  );
+  min-height:340px;
+}
+
+.premium-head {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.premium-head h2 {
+  margin:0;
+  color:#fff;
+  font-size:clamp(21px,3.8vw,29px);
+  line-height:1.3;
+}
+
+.premium-crown {
+  color:#f6cb65;
+}
+
+.premium-price {
+  background:var(--red);
+  border-radius:12px;
+  padding:8px 13px;
   text-align:center;
-  padding:10px 2px;
+  white-space:nowrap;
+  font-size:25px;
+  line-height:1.15;
+  font-weight:800;
+}
+
+.premium-price small {
+  display:block;
   font-size:12px;
+  font-weight:500;
+}
+
+.premium-subtitle {
+  margin:13px 0 17px;
+  max-width:560px;
+  font-size:14px;
   font-weight:600;
 }
 
-.day span {
-  display:block;
-  font-size:11px;
-  font-weight:400;
+.premium-list {
+  list-style:none;
+  margin:0;
+  padding:0;
+  max-width:570px;
 }
 
-.weekend {
-  border-top:1px solid #ddd;
-  margin-top:18px;
-  padding-top:15px;
+.premium-list li {
+  position:relative;
+  margin:10px 0;
+  padding-left:28px;
+  font-size:13px;
+  line-height:1.6;
 }
 
-.feature {
-  display:flex;
-  align-items:flex-start;
-  gap:12px;
+.premium-list li::before {
+  content:"✓";
+  position:absolute;
+  top:0;
+  left:0;
+  color:#79e0a0;
+  font-size:20px;
+  font-weight:800;
+}
+
+/* PLANNING D'ENTRAINEMENT */
+
+.weekly-plan {
+  background:#fff;
+  border-radius:16px;
+  padding:25px;
+  box-shadow:0 3px 15px rgba(0,0,0,.045);
+}
+
+.weekly-plan h2 {
+  color:var(--navy);
+  margin:0 0 8px;
+  font-size:23px;
+}
+
+.weekly-plan > p {
+  margin:0;
+  font-size:13px;
+  color:#43536a;
+}
+
+.schedule-grid {
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  gap:7px;
   margin:20px 0;
 }
 
-.check {
-  color:#16803a;
-  font-size:22px;
-  font-weight:800;
-  line-height:1.2;
+.schedule-day {
+  --daycolor:#14243e;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  min-height:174px;
+  border:1px solid #d9e1eb;
+  border-radius:11px;
+  overflow:hidden;
+  background:#fff;
+  transition:transform .2s ease,box-shadow .2s ease;
 }
 
-.feature strong {
+.schedule-day > strong {
   display:block;
+  width:100%;
+  padding:9px 2px;
+  color:#fff;
+  background:var(--daycolor);
+  font-size:11px;
 }
 
-.feature small {
+.schedule-icon {
+  color:var(--daycolor);
+  font-size:25px;
+  line-height:1;
+  margin:12px 0 5px;
+}
+
+.schedule-day b {
+  display:grid;
+  place-items:center;
+  flex:1;
+  padding:0 4px;
+  color:var(--navy);
+  font-size:11px;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+
+.schedule-day em {
   display:block;
-  color:var(--muted);
-  margin-top:4px;
+  width:calc(100% - 8px);
+  margin:9px 4px;
+  padding:7px 2px;
+  border-radius:18px;
+  background:#edf2f8;
+  color:var(--navy);
+  font-size:10px;
+  font-style:normal;
+  font-weight:700;
+}
+
+.day-fire {
+  --daycolor:#bd2835;
+}
+
+.day-aid {
+  --daycolor:#1768b5;
+}
+
+.day-ops {
+  --daycolor:#d57914;
+}
+
+.day-team {
+  --daycolor:#16834d;
+}
+
+.day-admin {
+  --daycolor:#70429c;
+}
+
+@media(hover:hover) and (prefers-reduced-motion:no-preference) {
+  .schedule-day:hover {
+    transform:translateY(-4px);
+    box-shadow:0 8px 18px rgba(20,36,62,.13);
+  }
+}
+
+.mock-banner {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:5px;
+  margin:18px 0 20px;
+  padding:17px 12px;
+  border-radius:12px;
+  background:#fae4e6;
+  text-align:center;
+}
+
+.mock-banner strong {
+  color:#b91f2d;
+  font-size:16px;
+}
+
+.mock-banner span {
+  color:#293449;
   font-size:12px;
 }
 
-.slogan {
+.premium-footnote {
   text-align:center;
-  font-weight:700;
-  font-size:16px;
-  padding:20px 5px;
+  color:var(--muted);
+  font-size:12px;
+  margin:12px 0 0;
 }
+
+/* ENTRAINEMENTS A VENIR */
 
 .training {
   padding:17px;
@@ -568,12 +739,79 @@ footer {
     padding:19px;
   }
 
-  .days {
+  .premium-banner-copy {
+    padding:19px 16px;
+    background:linear-gradient(
+      90deg,
+      #102744 0%,
+      rgba(16,39,68,.98) 66%,
+      rgba(16,39,68,.78) 100%
+    );
+  }
+
+  .premium-photo {
+    width:50%;
+    opacity:.32;
+  }
+
+  .premium-head h2 {
+    font-size:20px;
+  }
+
+  .premium-price {
+    font-size:20px;
+    padding:7px 9px;
+  }
+
+  .premium-price small {
+    font-size:11px;
+  }
+
+  .premium-subtitle {
+    font-size:12px;
+  }
+
+  .premium-list li {
+    font-size:11px;
+    padding-left:24px;
+  }
+
+  .weekly-plan {
+    padding:18px 12px;
+  }
+
+  .weekly-plan h2 {
+    font-size:20px;
+  }
+
+  .schedule-grid {
     gap:4px;
   }
 
-  .day {
-    font-size:11px;
+  .schedule-day {
+    min-height:165px;
+  }
+
+  .schedule-day > strong {
+    font-size:10px;
+    padding:7px 0;
+  }
+
+  .schedule-icon {
+    font-size:20px;
+  }
+
+  .schedule-day b {
+    font-size:9px;
+  }
+
+  .schedule-day em {
+    font-size:9px;
+    padding:6px 1px;
+  }
+
+  .mock-banner strong {
+    font-size:14px;
   }
 }
 
@@ -582,7 +820,10 @@ footer {
     scroll-behavior:auto;
   }
 
-  .method-step {
+  .method-step,
+  .schedule-day,
+  button,
+  #bar {
     transition:none;
   }
 }
@@ -808,174 +1049,143 @@ footer {
 
 <section class="card" id="premium">
 
-  <h2>Abonnement Premium</h2>
+  <div class="premium-banner">
 
-  <div class="price">
-    5,90 € <small>/ mois</small>
-  </div>
+    <div
+      class="premium-photo"
+      role="img"
+      aria-label="Sapeur-pompier en tenue d'intervention avec casque F1"
+    ></div>
 
-  <h3>
-    Un petit entraînement chaque jour,
-    un concours blanc chaque week-end.
-  </h3>
+    <div class="premium-banner-copy">
 
-  <div class="highlight">
+      <div class="premium-head">
+        <h2>
+          <span class="premium-crown">♛</span>
+          Abonnement Premium
+        </h2>
 
-    <strong>
-      Seulement 10 à 15 minutes par jour !
-    </strong>
-
-    <p>
-      Pas besoin de passer des heures à réviser.
-      Un programme court, simple et régulier
-      pour progresser chaque jour, même avec
-      un emploi du temps chargé.
-    </p>
-
-  </div>
-
-  <div class="week">
-
-    <h3>Ton programme de la semaine</h3>
-
-    <strong>Du lundi au vendredi</strong>
-
-    <p>
-      20 questions par jour — 10 à 15 minutes.
-    </p>
-
-    <div class="days">
-
-      <div class="day">
-        Lun<span>20 Q</span>
+        <div class="premium-price">
+          6,90 €
+          <small>/ mois</small>
+        </div>
       </div>
 
-      <div class="day">
-        Mar<span>20 Q</span>
-      </div>
-
-      <div class="day">
-        Mer<span>20 Q</span>
-      </div>
-
-      <div class="day">
-        Jeu<span>20 Q</span>
-      </div>
-
-      <div class="day">
-        Ven<span>20 Q</span>
-      </div>
-
-    </div>
-
-    <p>
-      Des questions sur les différents thèmes
-      du concours, accompagnées d'une
-      fiche de révision quotidienne.
-    </p>
-
-    <div class="weekend">
-
-      <h3>Le week-end</h3>
-
-      <h3>Concours blanc — 40 questions</h3>
-
-      <p>
-        Chaque semaine, un nouveau QCM type
-        concours à réaliser le samedi ou
-        le dimanche, selon tes disponibilités.
+      <p class="premium-subtitle">
+        Un petit entraînement chaque jour,
+        un concours blanc chaque week-end.
       </p>
 
-      <div class="tags">
-        <span class="tag">Chronométré</span>
-        <span class="tag">40 questions</span>
-        <span class="tag">Corrigé final</span>
+      <ul class="premium-list">
+
+        <li>
+          <strong>QCM par thème et référentiel</strong> :
+          Incendie, SSUAP, Opérations diverses,
+          Équipier SP et Culture administrative.
+        </li>
+
+        <li>
+          <strong>20 questions par jour</strong>,
+          du lundi au vendredi.
+        </li>
+
+        <li>
+          <strong>Concours blanc de 40 questions</strong>
+          chaque week-end, sur les cinq thèmes
+          de la semaine.
+        </li>
+
+        <li>
+          <strong>Corrections détaillées</strong>
+          avec explications et références
+          aux documents officiels.
+        </li>
+
+        <li>
+          <strong>Fiches de révision</strong>
+          de 5 à 10 minutes.
+        </li>
+
+        <li>
+          <strong>Suivi de progression</strong> :
+          scores, statistiques et points à renforcer.
+        </li>
+
+      </ul>
+
+    </div>
+  </div>
+
+  <!-- PLANNING -->
+
+  <div class="weekly-plan">
+
+    <h2>Planning d'entraînement</h2>
+
+    <p>
+      Un thème par jour, avec les notions de sécurité
+      opérationnelle intégrées à chaque discipline.
+    </p>
+
+    <div class="schedule-grid">
+
+      <div class="schedule-day day-fire">
+        <strong>Lundi</strong>
+        <span class="schedule-icon" aria-hidden="true">♨</span>
+        <b>Incendie</b>
+        <em>20 questions</em>
+      </div>
+
+      <div class="schedule-day day-aid">
+        <strong>Mardi</strong>
+        <span class="schedule-icon" aria-hidden="true">✚</span>
+        <b>SSUAP</b>
+        <em>20 questions</em>
+      </div>
+
+      <div class="schedule-day day-ops">
+        <strong>Mercredi</strong>
+        <span class="schedule-icon" aria-hidden="true">⚠</span>
+        <b>Opérations diverses</b>
+        <em>20 questions</em>
+      </div>
+
+      <div class="schedule-day day-team">
+        <strong>Jeudi</strong>
+        <span class="schedule-icon" aria-hidden="true">♟</span>
+        <b>Équipier SP</b>
+        <em>20 questions</em>
+      </div>
+
+      <div class="schedule-day day-admin">
+        <strong>Vendredi</strong>
+        <span class="schedule-icon" aria-hidden="true">▤</span>
+        <b>Culture administrative et organisation des secours</b>
+        <em>20 questions</em>
       </div>
 
     </div>
 
-  </div>
-
-  <h3>Tout ce qui est inclus</h3>
-
-  <div class="feature">
-    <span class="check">✓</span>
-    <div>
-      <strong>20 questions chaque jour</strong>
-      <small>
-        Du lundi au vendredi, sur tous les
-        thèmes du concours.
-      </small>
+    <div class="mock-banner">
+      <strong>
+        Week-end : concours blanc — 40 questions
+      </strong>
+      <span>
+        Les cinq thèmes de la semaine,
+        en conditions d'examen.
+      </span>
     </div>
+
+    <button class="full" disabled>
+      S'abonner à l'offre Premium
+    </button>
+
+    <p class="premium-footnote">
+      Offre en préparation, bientôt disponible.
+      Aucun paiement activé.
+    </p>
+
   </div>
-
-  <div class="feature">
-    <span class="check">✓</span>
-    <div>
-      <strong>Réponses simples ou multiples</strong>
-      <small>
-        Une ou plusieurs bonnes réponses possibles.
-      </small>
-    </div>
-  </div>
-
-  <div class="feature">
-    <span class="check">✓</span>
-    <div>
-      <strong>Corrections détaillées</strong>
-      <small>
-        Bonnes réponses, explications claires
-        et liens vers les référentiels GDO,
-        GTO et SUAP lorsqu'ils sont disponibles.
-      </small>
-    </div>
-  </div>
-
-  <div class="feature">
-    <span class="check">✓</span>
-    <div>
-      <strong>Fiche de révision quotidienne</strong>
-      <small>
-        Une fiche du lundi au vendredi
-        pour retenir l'essentiel.
-      </small>
-    </div>
-  </div>
-
-  <div class="feature">
-    <span class="check">✓</span>
-    <div>
-      <strong>Concours blanc hebdomadaire</strong>
-      <small>
-        40 questions chronométrées chaque
-        week-end, avec correction à la fin.
-      </small>
-    </div>
-  </div>
-
-  <div class="feature">
-    <span class="check">✓</span>
-    <div>
-      <strong>Suivi de progression</strong>
-      <small>
-        Historique des scores, statistiques
-        et thèmes à retravailler.
-      </small>
-    </div>
-  </div>
-
-  <div class="slogan">
-    Une préparation efficace,
-    quelques minutes chaque jour.
-  </div>
-
-  <button class="full" disabled>
-    Abonnement bientôt disponible
-  </button>
-
-  <p style="text-align:center;font-size:12px;color:#647084">
-    Offre en préparation. Aucun paiement activé.
-  </p>
 
 </section>
 
@@ -988,7 +1198,7 @@ footer {
   <div class="training">
     <strong>Entraînement du jour</strong>
     <p>
-      20 questions mélangées du lundi au vendredi,
+      20 questions sur le thème du jour,
       avec correction à la fin.
     </p>
   </div>
@@ -996,8 +1206,8 @@ footer {
   <div class="training">
     <strong>Concours blanc du week-end</strong>
     <p>
-      40 questions type concours, chronométrées,
-      avec résultat et corrigé final.
+      40 questions sur les cinq thèmes de la semaine,
+      chronométrées, avec résultat et corrigé final.
     </p>
   </div>
 
