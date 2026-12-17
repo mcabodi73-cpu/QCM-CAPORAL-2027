@@ -21,7 +21,6 @@
 }
 
 * {box-sizing:border-box}
-
 html {scroll-behavior:smooth}
 
 body {
@@ -192,7 +191,7 @@ header {background:#020c1e}
   font-weight:400;
 }
 
-/* ETIQUETTES */
+/* ETIQUETTES GENERALES */
 
 .tags {
   display:flex;
@@ -211,14 +210,48 @@ header {background:#020c1e}
   font-weight:500;
 }
 
+/* NOUVEAUX ENCADRES DE L'ACCUEIL */
+
 .hero-tags {
+  display:flex;
   justify-content:center;
-  margin-top:35px;
+  align-items:stretch;
+  flex-wrap:wrap;
+  gap:13px;
+  margin:42px auto 0;
+  max-width:1050px;
 }
 
 .hero-tags .tag {
-  background:rgba(48,67,93,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:66px;
+  padding:13px 19px;
+  border:3px solid #fa2944;
+  border-radius:100px;
+  background:#10223d;
   color:#fff;
+  box-shadow:
+    0 0 13px rgba(250,41,68,.4),
+    0 6px 15px rgba(0,0,0,.22);
+  font-family:Montserrat,Arial,sans-serif;
+  font-size:clamp(12px,1.35vw,16px);
+  font-weight:800;
+  line-height:1.35;
+  white-space:nowrap;
+}
+
+.hero-tags .tag svg {
+  flex:0 0 29px;
+  width:29px;
+  height:29px;
+  stroke:#fff;
+  fill:none;
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
 /* CONTENU DU SITE */
@@ -283,7 +316,7 @@ button:focus-visible {
   }
 }
 
-/* NOUVEAU QCM DECOUVERTE */
+/* QCM DECOUVERTE */
 
 .discovery-card {
   position:relative;
@@ -754,7 +787,7 @@ button:focus-visible {
   stroke-linejoin:round;
 }
 
-/* CONCOURS BLANC : BLANC ET ROUGE */
+/* CONCOURS BLANC */
 
 .mock-banner {
   margin:18px 0 0;
@@ -939,10 +972,29 @@ footer {
   .method-step h3 {font-size:13px}
   .method-step p {font-size:11px}
 
+  /* ENCADRES RESPONSIVE */
+
+  .hero-tags {
+    gap:10px;
+    margin-top:35px;
+  }
+
+  .hero-tags .tag {
+    min-height:55px;
+    padding:10px 13px;
+    font-size:12px;
+    border-width:2px;
+    white-space:normal;
+  }
+
+  .hero-tags .tag svg {
+    width:23px;
+    height:23px;
+    flex-basis:23px;
+  }
+
   .card {padding:19px}
-
   .discovery-card {padding:26px 15px}
-
   .discovery-label {font-size:19px}
 
   .discovery-title {
@@ -1039,7 +1091,7 @@ footer {
 
 <body>
 
-<!-- ACCUEIL VALIDE : INCHANGE -->
+<!-- ACCUEIL -->
 
 <header>
 <section class="hero">
@@ -1135,10 +1187,34 @@ footer {
     </div>
   </div>
 
+  <!-- TROIS ENCADRES MODIFIES -->
+
   <div class="tags hero-tags">
-    <span class="tag">20 questions / jour</span>
-    <span class="tag">10–15 minutes</span>
-    <span class="tag">Concours blanc : 40 questions</span>
+
+    <span class="tag">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="5" y="4" width="14" height="17" rx="2"/>
+        <path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>
+      </svg>
+      20 questions / jour
+    </span>
+
+    <span class="tag">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="13" r="8"/>
+        <path d="M12 9v5l3 2M9 2h6M12 2v3"/>
+      </svg>
+      15–20 minutes / jour
+    </span>
+
+    <span class="tag">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 20V13M10 20V9M16 20V5M21 20H3"/>
+        <path d="M4 9l6-4 5 2 5-5"/>
+      </svg>
+      Concours blanc : 40 questions
+    </span>
+
   </div>
 
 </div>
@@ -1147,7 +1223,7 @@ footer {
 
 <main>
 
-<!-- NOUVEAU QCM DECOUVERTE -->
+<!-- QCM DECOUVERTE -->
 
 <section class="card discovery-card" id="discovery">
 
@@ -1360,8 +1436,6 @@ footer {
 
     <div class="schedule-grid">
 
-      <!-- LUNDI -->
-
       <div class="schedule-day day-fire">
         <strong>Lundi</strong>
         <span class="schedule-icon" aria-hidden="true">♨</span>
@@ -1376,8 +1450,6 @@ footer {
           <span>Fiche de révision du jour</span>
         </div>
       </div>
-
-      <!-- MARDI -->
 
       <div class="schedule-day day-aid">
         <strong>Mardi</strong>
@@ -1394,8 +1466,6 @@ footer {
         </div>
       </div>
 
-      <!-- MERCREDI -->
-
       <div class="schedule-day day-ops">
         <strong>Mercredi</strong>
         <span class="schedule-icon" aria-hidden="true">⚠</span>
@@ -1411,8 +1481,6 @@ footer {
         </div>
       </div>
 
-      <!-- JEUDI -->
-
       <div class="schedule-day day-team">
         <strong>Jeudi</strong>
         <span class="schedule-icon" aria-hidden="true">♟</span>
@@ -1427,8 +1495,6 @@ footer {
           <span>Fiche de révision du jour</span>
         </div>
       </div>
-
-      <!-- VENDREDI -->
 
       <div class="schedule-day day-admin">
         <strong>Vendredi</strong>
@@ -1447,7 +1513,7 @@ footer {
 
     </div>
 
-    <!-- CONCOURS BLANC BLANC ET ROUGE -->
+    <!-- CONCOURS BLANC -->
 
     <div class="mock-banner">
 
