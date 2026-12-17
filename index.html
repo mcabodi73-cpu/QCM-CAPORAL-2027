@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Préparation au concours de caporal SPP 2027 : QCM, concours blancs, corrections et révisions.">
 <title>Objectif Caporal SPP 2027</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -453,7 +452,7 @@ button:focus-visible {
   flex-direction:column;
   align-items:center;
   text-align:center;
-  min-height:225px;
+  min-height:245px;
   border:1px solid #d9e1eb;
   border-radius:11px;
   overflow:hidden;
@@ -508,14 +507,14 @@ button:focus-visible {
   }
 }
 
-/* NOUVEAU : FICHE DE REVISION DANS CHAQUE CASE */
+/* FICHE DE REVISION SOUS LES 20 QUESTIONS */
 
 .revision-day {
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:3px;
+  gap:4px;
   width:calc(100% - 8px);
   margin:0 4px 10px;
   padding:8px 3px;
@@ -536,7 +535,7 @@ button:focus-visible {
   stroke-linejoin:round;
 }
 
-/* NOUVEAU : CONCOURS BLANC BLANC ET ROUGE */
+/* CONCOURS BLANC : BLANC ET ROUGE */
 
 .mock-banner {
   margin:18px 0 0;
@@ -723,7 +722,7 @@ footer {
   .weekly-plan {padding:18px 12px}
   .weekly-plan h2 {font-size:20px}
   .schedule-grid {gap:4px}
-  .schedule-day {min-height:215px}
+  .schedule-day {min-height:230px}
   .schedule-day > strong {
     font-size:10px;
     padding:7px 0;
@@ -742,7 +741,6 @@ footer {
   .mock-head h3 {font-size:18px}
   .mock-eyebrow {font-size:9px}
 }
-
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   .method-step,
@@ -755,7 +753,7 @@ footer {
 
 <body>
 
-<!-- ACCUEIL VALIDE : INCHANGE -->
+<!-- ACCUEIL VALIDE -->
 
 <header>
 <section class="hero">
@@ -795,8 +793,6 @@ footer {
     <span>COMPRENDS TES ERREURS.</span>
     <span>PROGRESSE À TON RYTHME.</span>
   </div>
-
-  <!-- FRISE DIRECTEMENT SUR LA PHOTO -->
 
   <div class="method">
 
@@ -1014,8 +1010,6 @@ footer {
 
       </ul>
 
-      <!-- BOUTON DANS LA CARTE PREMIUM -->
-
       <div class="premium-cta">
 
         <button class="full" disabled>
@@ -1032,7 +1026,7 @@ footer {
     </div>
   </div>
 
-  <!-- PLANNING -->
+  <!-- PLANNING D'ENTRAINEMENT MODIFIE -->
 
   <div class="weekly-plan">
 
@@ -1052,6 +1046,7 @@ footer {
         <span class="schedule-icon" aria-hidden="true">♨</span>
         <b>Incendie</b>
         <em>20 questions</em>
+
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1068,6 +1063,7 @@ footer {
         <span class="schedule-icon" aria-hidden="true">✚</span>
         <b>SSUAP</b>
         <em>20 questions</em>
+
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1084,6 +1080,7 @@ footer {
         <span class="schedule-icon" aria-hidden="true">⚠</span>
         <b>Opérations diverses</b>
         <em>20 questions</em>
+
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1100,6 +1097,7 @@ footer {
         <span class="schedule-icon" aria-hidden="true">♟</span>
         <b>Équipier SP</b>
         <em>20 questions</em>
+
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1116,6 +1114,7 @@ footer {
         <span class="schedule-icon" aria-hidden="true">▤</span>
         <b>Culture administrative et organisation des secours</b>
         <em>20 questions</em>
+
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1127,7 +1126,7 @@ footer {
 
     </div>
 
-    <!-- NOUVEAU CONCOURS BLANC -->
+    <!-- CONCOURS BLANC BLANC ET ROUGE -->
 
     <div class="mock-banner">
 
