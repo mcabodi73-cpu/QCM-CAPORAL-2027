@@ -19,15 +19,8 @@
   --bg:#f3f5f9;
   --muted:#647084;
 }
-
-* {
-  box-sizing:border-box;
-}
-
-html {
-  scroll-behavior:smooth;
-}
-
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
 body {
   margin:0;
   background:var(--bg);
@@ -35,31 +28,20 @@ body {
   font-family:Montserrat,Arial,sans-serif;
   line-height:1.6;
 }
-
-button {
-  font-family:inherit;
-}
+button {font-family:inherit}
 
 /* ACCUEIL ET PHOTO CASQUE F1 */
 
-header {
-  background:#020c1e;
-}
-
+header {background:#020c1e}
 .hero {
   position:relative;
   min-height:650px;
   color:#fff;
   background:
-    linear-gradient(
-      90deg,
-      rgba(10,22,42,.92),
-      rgba(10,22,42,.72)
-    ),
+    linear-gradient(90deg,rgba(10,22,42,.92),rgba(10,22,42,.72)),
     url("casque-f1.jpg") center center/cover no-repeat;
   background-color:var(--navy);
 }
-
 .hero-logo {
   position:absolute;
   top:15px;
@@ -69,7 +51,6 @@ header {
   height:auto;
   z-index:2;
 }
-
 .hero-content {
   position:relative;
   z-index:1;
@@ -78,7 +59,6 @@ header {
   padding:170px 24px 70px;
   text-align:center;
 }
-
 .hero-eyebrow {
   margin:0 0 16px;
   color:var(--pink);
@@ -86,7 +66,6 @@ header {
   font-weight:700;
   letter-spacing:2px;
 }
-
 .hero-title {
   margin:0;
   font-size:clamp(29px,5.5vw,58px);
@@ -95,15 +74,8 @@ header {
   letter-spacing:-1px;
   text-transform:uppercase;
 }
-
-.hero-title span {
-  display:block;
-}
-
-.hero-title .accent {
-  color:var(--pink);
-}
-
+.hero-title span {display:block}
+.hero-title .accent {color:var(--pink)}
 .hero-intro {
   max-width:760px;
   margin:30px auto 0;
@@ -111,7 +83,6 @@ header {
   font-size:clamp(14px,2vw,17px);
   font-weight:600;
 }
-
 .hero-description {
   max-width:780px;
   margin:17px auto 0;
@@ -120,16 +91,12 @@ header {
   font-weight:400;
   line-height:1.9;
 }
-
-/* PHRASE FINALE STYLE AFFICHE */
-
 .hero-motto {
   margin:38px auto 0;
   max-width:760px;
   padding-top:24px;
   border-top:1px solid rgba(255,255,255,.25);
 }
-
 .hero-motto span {
   display:block;
   font-size:clamp(18px,3vw,27px);
@@ -138,18 +105,14 @@ header {
   letter-spacing:.3px;
   color:#fff;
 }
+.hero-motto span:last-child {color:var(--pink)}
 
-.hero-motto span:last-child {
-  color:var(--pink);
-}
-
-/* FRISE 4 ETAPES SANS CADRE */
+/* FRISE 4 ETAPES */
 
 .method {
   margin:65px auto 0;
   max-width:1000px;
 }
-
 .method-heading {
   margin:0 0 30px;
   color:#fff;
@@ -158,14 +121,12 @@ header {
   letter-spacing:2px;
   text-transform:uppercase;
 }
-
 .method-steps {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:20px;
   align-items:start;
 }
-
 .method-step {
   text-align:center;
   min-width:0;
@@ -175,7 +136,6 @@ header {
   padding:0 5px;
   transition:transform .25s ease;
 }
-
 .method-icon {
   width:76px;
   height:76px;
@@ -187,7 +147,6 @@ header {
   background:var(--red);
   box-shadow:0 5px 16px rgba(0,0,0,.2);
 }
-
 .method-icon svg {
   width:39px;
   height:39px;
@@ -197,14 +156,12 @@ header {
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
 .method-step h3 {
   color:#fff;
   font-size:15px;
   font-weight:700;
   margin:0 0 7px;
 }
-
 .method-step p {
   margin:0;
   color:#d5deeb;
@@ -212,11 +169,8 @@ header {
   line-height:1.65;
   font-weight:400;
 }
-
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
-  .method-step:hover {
-    transform:translateY(-5px);
-  }
+  .method-step:hover {transform:translateY(-5px)}
 }
 
 /* ETIQUETTES */
@@ -227,7 +181,6 @@ header {
   gap:8px;
   margin:16px 0;
 }
-
 .tag {
   display:inline-block;
   background:#eaf0f7;
@@ -237,12 +190,10 @@ header {
   font-size:12px;
   font-weight:500;
 }
-
 .hero-tags {
   justify-content:center;
   margin-top:35px;
 }
-
 .hero-tags .tag {
   background:rgba(48,67,93,.85);
   color:#fff;
@@ -255,7 +206,6 @@ main {
   margin:0 auto;
   padding:24px 15px;
 }
-
 .card {
   background:#fff;
   border-radius:16px;
@@ -263,18 +213,15 @@ main {
   margin-bottom:22px;
   box-shadow:0 3px 15px rgba(0,0,0,.045);
 }
-
 .card h2 {
   margin-top:0;
   color:var(--navy);
   font-weight:800;
 }
-
 .card h3 {
   color:var(--navy);
   font-weight:700;
 }
-
 button {
   background:var(--red);
   color:#fff;
@@ -284,25 +231,14 @@ button {
   font-size:14px;
   font-weight:700;
   cursor:pointer;
-  transition:
-    transform .2s ease,
-    box-shadow .2s ease,
-    filter .2s ease;
+  transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
 }
-
-button.full {
-  width:100%;
-}
-
-button.secondary {
-  background:var(--navy);
-}
-
+button.full {width:100%}
+button.secondary {background:var(--navy)}
 button:disabled {
   opacity:.5;
   cursor:default;
 }
-
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   button:hover:not(:disabled) {
     transform:translateY(-3px);
@@ -310,12 +246,10 @@ button:disabled {
     filter:brightness(1.05);
   }
 }
-
 button:focus-visible {
   outline:3px solid #ffbd52;
   outline-offset:3px;
 }
-
 .free-label {
   color:#16803a;
   font-weight:800;
@@ -323,24 +257,19 @@ button:focus-visible {
 
 /* QCM */
 
-.hidden {
-  display:none !important;
-}
-
+.hidden {display:none!important}
 .progress {
   height:9px;
   background:#e3e8f0;
   border-radius:20px;
   overflow:hidden;
 }
-
 #bar {
   height:100%;
   width:0;
   background:var(--red);
   transition:width .2s ease;
 }
-
 .option {
   display:flex;
   align-items:center;
@@ -351,57 +280,44 @@ button:focus-visible {
   margin:10px 0;
   cursor:pointer;
 }
-
 .option:hover {
   border-color:var(--red);
   background:#fff8f9;
 }
-
 .option input {
   accent-color:var(--red);
   flex-shrink:0;
 }
-
 .actions {
   display:flex;
   justify-content:space-between;
   gap:10px;
   margin-top:20px;
 }
-
 .explanation {
   background:#f2f5fa;
   padding:15px;
   border-radius:10px;
   margin:15px 0;
 }
-
-.explanation h3 {
-  font-size:15px;
-}
-
-.explanation p {
-  font-size:13px;
-}
-
+.explanation h3 {font-size:15px}
+.explanation p {font-size:13px}
 .correct {
   color:#16803a;
   font-weight:700;
 }
-
 .wrong {
   color:#c62828;
   font-weight:700;
 }
 
-/* PREMIUM */
+/* ABONNEMENT PREMIUM */
 
 #premium {
   background:transparent;
   padding:0;
   box-shadow:none;
 }
-
 .premium-banner {
   position:relative;
   min-height:340px;
@@ -412,17 +328,13 @@ button:focus-visible {
   margin-bottom:20px;
   box-shadow:0 4px 16px rgba(20,36,62,.13);
 }
-
 .premium-photo {
   position:absolute;
   inset:0 0 0 auto;
   width:47%;
-  background:
-    url("./premium-pompier.jpg")
-    45% center/cover no-repeat;
+  background:url("./premium-pompier.jpg") 45% center/cover no-repeat;
   opacity:.94;
 }
-
 .premium-banner-copy {
   position:relative;
   z-index:1;
@@ -436,25 +348,19 @@ button:focus-visible {
   );
   min-height:340px;
 }
-
 .premium-head {
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:12px;
 }
-
 .premium-head h2 {
   margin:0;
   color:#fff;
   font-size:clamp(21px,3.8vw,29px);
   line-height:1.3;
 }
-
-.premium-crown {
-  color:#f6cb65;
-}
-
+.premium-crown {color:#f6cb65}
 .premium-price {
   background:var(--red);
   border-radius:12px;
@@ -465,27 +371,23 @@ button:focus-visible {
   line-height:1.15;
   font-weight:800;
 }
-
 .premium-price small {
   display:block;
   font-size:12px;
   font-weight:500;
 }
-
 .premium-subtitle {
   margin:13px 0 17px;
   max-width:560px;
   font-size:14px;
   font-weight:600;
 }
-
 .premium-list {
   list-style:none;
   margin:0;
   padding:0;
   max-width:570px;
 }
-
 .premium-list li {
   position:relative;
   margin:10px 0;
@@ -493,7 +395,6 @@ button:focus-visible {
   font-size:13px;
   line-height:1.6;
 }
-
 .premium-list li::before {
   content:"✓";
   position:absolute;
@@ -503,14 +404,10 @@ button:focus-visible {
   font-size:20px;
   font-weight:800;
 }
-
-/* BOUTON INTEGRE DANS LA CARTE PREMIUM */
-
 .premium-cta {
   max-width:570px;
   margin-top:25px;
 }
-
 .premium-cta button {
   width:100%;
   background:var(--red);
@@ -519,7 +416,6 @@ button:focus-visible {
   padding:15px 20px;
   font-weight:800;
 }
-
 .premium-cta p {
   text-align:center;
   color:#d5deeb;
@@ -535,42 +431,35 @@ button:focus-visible {
   padding:25px;
   box-shadow:0 3px 15px rgba(0,0,0,.045);
 }
-
 .weekly-plan h2 {
   color:var(--navy);
   margin:0 0 8px;
   font-size:23px;
 }
-
 .weekly-plan > p {
   margin:0;
   font-size:13px;
   color:#43536a;
 }
-
 .schedule-grid {
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
   gap:7px;
   margin:20px 0;
 }
-
 .schedule-day {
   --daycolor:#14243e;
   display:flex;
   flex-direction:column;
   align-items:center;
   text-align:center;
-  min-height:174px;
+  min-height:225px;
   border:1px solid #d9e1eb;
   border-radius:11px;
   overflow:hidden;
   background:#fff;
-  transition:
-    transform .2s ease,
-    box-shadow .2s ease;
+  transition:transform .2s ease,box-shadow .2s ease;
 }
-
 .schedule-day > strong {
   display:block;
   width:100%;
@@ -579,14 +468,12 @@ button:focus-visible {
   background:var(--daycolor);
   font-size:11px;
 }
-
 .schedule-icon {
   color:var(--daycolor);
   font-size:25px;
   line-height:1;
   margin:12px 0 5px;
 }
-
 .schedule-day b {
   display:grid;
   place-items:center;
@@ -597,7 +484,6 @@ button:focus-visible {
   line-height:1.35;
   overflow-wrap:anywhere;
 }
-
 .schedule-day em {
   display:block;
   width:calc(100% - 8px);
@@ -610,27 +496,11 @@ button:focus-visible {
   font-style:normal;
   font-weight:700;
 }
-
-.day-fire {
-  --daycolor:#bd2835;
-}
-
-.day-aid {
-  --daycolor:#1768b5;
-}
-
-.day-ops {
-  --daycolor:#d57914;
-}
-
-.day-team {
-  --daycolor:#16834d;
-}
-
-.day-admin {
-  --daycolor:#70429c;
-}
-
+.day-fire {--daycolor:#bd2835}
+.day-aid {--daycolor:#1768b5}
+.day-ops {--daycolor:#d57914}
+.day-team {--daycolor:#16834d}
+.day-admin {--daycolor:#70429c}
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .schedule-day:hover {
     transform:translateY(-4px);
@@ -638,26 +508,124 @@ button:focus-visible {
   }
 }
 
-.mock-banner {
+/* NOUVEAU : FICHE DE REVISION DANS CHAQUE CASE */
+
+.revision-day {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:5px;
+  justify-content:center;
+  gap:3px;
+  width:calc(100% - 8px);
+  margin:0 4px 10px;
+  padding:8px 3px;
+  border-radius:8px;
+  background:#f7f8fa;
+  color:#344054;
+  font-size:10px;
+  font-weight:600;
+  line-height:1.35;
+}
+.revision-day svg {
+  width:16px;
+  height:16px;
+  fill:none;
+  stroke:var(--daycolor);
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+
+/* NOUVEAU : CONCOURS BLANC BLANC ET ROUGE */
+
+.mock-banner {
   margin:18px 0 0;
-  padding:17px 12px;
+  padding:20px;
+  border:1px solid #e1e5ec;
   border-radius:12px;
-  background:#fae4e6;
+  background:#fff;
+  box-shadow:0 3px 12px rgba(20,36,62,.05);
   text-align:center;
 }
-
-.mock-banner strong {
-  color:#b91f2d;
-  font-size:16px;
+.mock-head {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  text-align:left;
 }
-
-.mock-banner span {
-  color:#293449;
+.mock-timer {
+  display:grid;
+  place-items:center;
+  flex:0 0 55px;
+  height:55px;
+  border-radius:12px;
+  background:#fae8ea;
+  color:var(--red);
+}
+.mock-timer svg,
+.mock-clock svg {
+  width:26px;
+  height:26px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.mock-eyebrow {
+  display:block;
+  color:var(--red);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.mock-head h3 {
+  margin:3px 0;
+  color:var(--navy);
+  font-size:22px;
+  line-height:1.2;
+}
+.mock-head p {
+  margin:0;
+  color:var(--muted);
   font-size:12px;
+}
+.mock-stats {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:10px;
+  margin:17px 0 12px;
+}
+.mock-stat {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-height:72px;
+  padding:9px;
+  border-radius:9px;
+  background:#f3f5f9;
+  color:#475569;
+  font-size:12px;
+}
+.mock-stat strong {
+  color:var(--red);
+  font-size:25px;
+  line-height:1.1;
+}
+.mock-clock {color:var(--red)}
+.mock-details {
+  color:#475569;
+  font-size:12px;
+}
+.mock-ribbon {
+  margin-top:14px;
+  padding:11px;
+  border-radius:9px;
+  background:var(--red);
+  color:#fff;
+  font-size:13px;
+  font-weight:800;
 }
 
 /* ENTRAINEMENTS A VENIR */
@@ -668,12 +636,10 @@ button:focus-visible {
   border-radius:12px;
   margin:12px 0;
 }
-
 .training p {
   color:var(--muted);
   font-size:13px;
 }
-
 footer {
   text-align:center;
   color:var(--muted);
@@ -689,77 +655,47 @@ footer {
     top:12px;
     left:12px;
   }
-
-  .hero-content {
-    padding:135px 17px 45px;
-  }
-
+  .hero-content {padding:135px 17px 45px}
   .hero-title {
     font-size:clamp(26px,7vw,39px);
     letter-spacing:-.5px;
   }
-
   .hero-eyebrow {
     font-size:10px;
     letter-spacing:1.5px;
   }
-
   .hero-intro {
     margin-top:25px;
     font-size:14px;
   }
-
   .hero-description {
     font-size:12px;
     line-height:1.85;
   }
-
-  .hero-motto {
-    margin-top:30px;
-  }
-
-  .hero-motto span {
-    font-size:18px;
-  }
-
-  .method {
-    margin-top:45px;
-  }
-
+  .hero-motto {margin-top:30px}
+  .hero-motto span {font-size:18px}
+  .method {margin-top:45px}
   .method-heading {
     font-size:12px;
     margin-bottom:24px;
   }
-
   .method-steps {
     grid-template-columns:repeat(2,minmax(0,1fr));
     column-gap:18px;
     row-gap:32px;
   }
-
   .method-icon {
     width:68px;
     height:68px;
     margin-bottom:13px;
   }
-
   .method-icon svg {
     width:34px;
     height:34px;
   }
-
-  .method-step h3 {
-    font-size:13px;
-  }
-
-  .method-step p {
-    font-size:11px;
-  }
-
-  .card {
-    padding:19px;
-  }
-
+  .method-step h3 {font-size:13px}
+  .method-step p {font-size:11px}
+  .card {padding:19px}
   .premium-banner-copy {
     padding:19px 16px;
     background:linear-gradient(
@@ -769,84 +705,50 @@ footer {
       rgba(16,39,68,.78) 100%
     );
   }
-
   .premium-photo {
     width:50%;
     opacity:.32;
   }
-
-  .premium-head h2 {
-    font-size:20px;
-  }
-
+  .premium-head h2 {font-size:20px}
   .premium-price {
     font-size:20px;
     padding:7px 9px;
   }
-
-  .premium-price small {
-    font-size:11px;
-  }
-
-  .premium-subtitle {
-    font-size:12px;
-  }
-
+  .premium-price small {font-size:11px}
+  .premium-subtitle {font-size:12px}
   .premium-list li {
     font-size:11px;
     padding-left:24px;
   }
-
-  .weekly-plan {
-    padding:18px 12px;
-  }
-
-  .weekly-plan h2 {
-    font-size:20px;
-  }
-
-  .schedule-grid {
-    gap:4px;
-  }
-
-  .schedule-day {
-    min-height:165px;
-  }
-
+  .weekly-plan {padding:18px 12px}
+  .weekly-plan h2 {font-size:20px}
+  .schedule-grid {gap:4px}
+  .schedule-day {min-height:215px}
   .schedule-day > strong {
     font-size:10px;
     padding:7px 0;
   }
-
-  .schedule-icon {
-    font-size:20px;
-  }
-
-  .schedule-day b {
-    font-size:9px;
-  }
-
+  .schedule-icon {font-size:20px}
+  .schedule-day b {font-size:9px}
   .schedule-day em {
     font-size:9px;
     padding:6px 1px;
   }
-
-  .mock-banner strong {
-    font-size:14px;
+  .revision-day {
+    font-size:9px;
+    padding:6px 2px;
   }
+  .mock-banner {padding:15px 12px}
+  .mock-head h3 {font-size:18px}
+  .mock-eyebrow {font-size:9px}
 }
 
 @media(prefers-reduced-motion:reduce) {
-  html {
-    scroll-behavior:auto;
-  }
-
+  html {scroll-behavior:auto}
   .method-step,
   .schedule-day,
   button,
-  #bar {
-    transition:none;
-  }
+  #bar {transition:none}
 }
 </style>
 </head>
@@ -904,72 +806,48 @@ footer {
 
     <div class="method-steps">
 
-      <!-- ETAPE 1 -->
-
       <div class="method-step">
-
         <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
             <path d="M12 7v13"/>
           </svg>
         </div>
-
         <h3>Référentiels</h3>
-
         <p>Des bases solides</p>
-
       </div>
 
-      <!-- ETAPE 2 -->
-
       <div class="method-step">
-
         <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <rect x="5" y="4" width="14" height="17" rx="2"/>
             <path d="M9 4.5h6M9 10h6M9 14h6M9 18h4"/>
           </svg>
         </div>
-
         <h3>Entraînement</h3>
-
         <p>QCM et concours blancs</p>
-
       </div>
 
-      <!-- ETAPE 3 -->
-
       <div class="method-step">
-
         <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="m4 12 4 4 7-8"/>
             <path d="m13 16 2 2 5-6"/>
           </svg>
         </div>
-
         <h3>Corrections</h3>
-
         <p>Comprendre ses erreurs</p>
-
       </div>
 
-      <!-- ETAPE 4 -->
-
       <div class="method-step">
-
         <div class="method-icon">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 20V13M10 20V9M16 20V5M21 20H3"/>
             <path d="M4 9l6-4 5 2 5-5"/>
           </svg>
         </div>
-
         <h3>Progression</h3>
-
         <p>Avancer régulièrement</p>
-
       </div>
 
     </div>
@@ -1136,7 +1014,7 @@ footer {
 
       </ul>
 
-      <!-- BOUTON A L'INTERIEUR DE LA CARTE -->
+      <!-- BOUTON DANS LA CARTE PREMIUM -->
 
       <div class="premium-cta">
 
@@ -1167,51 +1045,138 @@ footer {
 
     <div class="schedule-grid">
 
+      <!-- LUNDI -->
+
       <div class="schedule-day day-fire">
         <strong>Lundi</strong>
         <span class="schedule-icon" aria-hidden="true">♨</span>
         <b>Incendie</b>
         <em>20 questions</em>
+        <div class="revision-day">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7v13"/>
+          </svg>
+          <span>Fiche de révision du jour</span>
+        </div>
       </div>
+
+      <!-- MARDI -->
 
       <div class="schedule-day day-aid">
         <strong>Mardi</strong>
         <span class="schedule-icon" aria-hidden="true">✚</span>
         <b>SSUAP</b>
         <em>20 questions</em>
+        <div class="revision-day">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7v13"/>
+          </svg>
+          <span>Fiche de révision du jour</span>
+        </div>
       </div>
+
+      <!-- MERCREDI -->
 
       <div class="schedule-day day-ops">
         <strong>Mercredi</strong>
         <span class="schedule-icon" aria-hidden="true">⚠</span>
         <b>Opérations diverses</b>
         <em>20 questions</em>
+        <div class="revision-day">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7v13"/>
+          </svg>
+          <span>Fiche de révision du jour</span>
+        </div>
       </div>
+
+      <!-- JEUDI -->
 
       <div class="schedule-day day-team">
         <strong>Jeudi</strong>
         <span class="schedule-icon" aria-hidden="true">♟</span>
         <b>Équipier SP</b>
         <em>20 questions</em>
+        <div class="revision-day">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7v13"/>
+          </svg>
+          <span>Fiche de révision du jour</span>
+        </div>
       </div>
+
+      <!-- VENDREDI -->
 
       <div class="schedule-day day-admin">
         <strong>Vendredi</strong>
         <span class="schedule-icon" aria-hidden="true">▤</span>
         <b>Culture administrative et organisation des secours</b>
         <em>20 questions</em>
+        <div class="revision-day">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7v13"/>
+          </svg>
+          <span>Fiche de révision du jour</span>
+        </div>
       </div>
 
     </div>
 
+    <!-- NOUVEAU CONCOURS BLANC -->
+
     <div class="mock-banner">
-      <strong>
-        Week-end : concours blanc — 40 questions
-      </strong>
-      <span>
-        Les cinq thèmes de la semaine,
-        en conditions d'examen.
-      </span>
+
+      <div class="mock-head">
+
+        <div class="mock-timer" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"/>
+            <path d="M12 9v5l3 2M9 2h6M12 2v3M18.5 6.5l2-2"/>
+          </svg>
+        </div>
+
+        <div>
+          <span class="mock-eyebrow">
+            LE RENDEZ-VOUS DU WEEK-END
+          </span>
+          <h3>CONCOURS BLANC</h3>
+          <p>Mets tes connaissances à l'épreuve !</p>
+        </div>
+
+      </div>
+
+      <div class="mock-stats">
+
+        <div class="mock-stat">
+          <strong>40</strong>
+          <span>Questions</span>
+        </div>
+
+        <div class="mock-stat">
+          <span class="mock-clock" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l4 2"/>
+            </svg>
+          </span>
+          <span>Épreuve chronométrée</span>
+        </div>
+
+      </div>
+
+      <div class="mock-details">
+        Les 5 thèmes de la semaine • Résultat et corrigé détaillé
+      </div>
+
+      <div class="mock-ribbon">
+        Prêt à relever le défi ?
+      </div>
+
     </div>
 
   </div>
