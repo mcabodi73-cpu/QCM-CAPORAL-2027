@@ -19,10 +19,8 @@
   --bg:#f3f5f9;
   --muted:#647084;
 }
-
 * {box-sizing:border-box}
 html {scroll-behavior:smooth}
-
 body {
   margin:0;
   background:var(--bg);
@@ -30,13 +28,11 @@ body {
   font-family:Montserrat,Arial,sans-serif;
   line-height:1.6;
 }
-
 button {font-family:inherit}
+.hidden {display:none!important}
 
 /* ACCUEIL ET PHOTO CASQUE F1 */
-
 header {background:#020c1e}
-
 .hero {
   position:relative;
   min-height:650px;
@@ -46,7 +42,6 @@ header {background:#020c1e}
     url("casque-f1.jpg") center center/cover no-repeat;
   background-color:var(--navy);
 }
-
 .hero-logo {
   position:absolute;
   top:15px;
@@ -56,7 +51,6 @@ header {background:#020c1e}
   height:auto;
   z-index:2;
 }
-
 .hero-content {
   position:relative;
   z-index:1;
@@ -65,7 +59,6 @@ header {background:#020c1e}
   padding:170px 24px 70px;
   text-align:center;
 }
-
 .hero-eyebrow {
   margin:0 0 16px;
   color:var(--pink);
@@ -73,7 +66,6 @@ header {background:#020c1e}
   font-weight:700;
   letter-spacing:2px;
 }
-
 .hero-title {
   margin:0;
   font-size:clamp(29px,5.5vw,58px);
@@ -82,10 +74,8 @@ header {background:#020c1e}
   letter-spacing:-1px;
   text-transform:uppercase;
 }
-
 .hero-title span {display:block}
 .hero-title .accent {color:var(--pink)}
-
 .hero-intro {
   max-width:760px;
   margin:30px auto 0;
@@ -93,7 +83,6 @@ header {background:#020c1e}
   font-size:clamp(14px,2vw,17px);
   font-weight:600;
 }
-
 .hero-description {
   max-width:780px;
   margin:17px auto 0;
@@ -102,14 +91,12 @@ header {background:#020c1e}
   font-weight:400;
   line-height:1.9;
 }
-
 .hero-motto {
   margin:38px auto 0;
   max-width:760px;
   padding-top:24px;
   border-top:1px solid rgba(255,255,255,.25);
 }
-
 .hero-motto span {
   display:block;
   font-size:clamp(18px,3vw,27px);
@@ -118,16 +105,68 @@ header {background:#020c1e}
   letter-spacing:.3px;
   color:#fff;
 }
-
 .hero-motto span:last-child {color:var(--pink)}
 
-/* FRISE 4 ETAPES */
+/* MENU TROIS TRAITS */
+.menu-wrap {
+  position:absolute;
+  top:20px;
+  right:22px;
+  z-index:10;
+}
+.menu-toggle {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:46px;
+  padding:8px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:10px;
+  background:rgba(8,20,39,.8);
+  color:white;
+  cursor:pointer;
+}
+.menu-toggle svg {
+  width:27px;
+  height:27px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:2.5;
+  stroke-linecap:round;
+}
+.menu-panel {
+  position:absolute;
+  top:56px;
+  right:0;
+  width:230px;
+  padding:8px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 12px 35px rgba(0,0,0,.25);
+}
+.menu-panel a {
+  display:block;
+  padding:13px;
+  border-radius:8px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+}
+.menu-panel a:hover,
+.menu-panel a:focus-visible {
+  background:#edf2f8;
+}
+.menu-panel a.premium-link {
+  color:var(--red);
+}
 
+/* FRISE 4 ETAPES */
 .method {
   margin:65px auto 0;
   max-width:1000px;
 }
-
 .method-heading {
   margin:0 0 30px;
   color:#fff;
@@ -136,14 +175,12 @@ header {background:#020c1e}
   letter-spacing:2px;
   text-transform:uppercase;
 }
-
 .method-steps {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   gap:20px;
   align-items:start;
 }
-
 .method-step {
   text-align:center;
   min-width:0;
@@ -153,7 +190,6 @@ header {background:#020c1e}
   padding:0 5px;
   transition:transform .25s ease;
 }
-
 .method-icon {
   width:76px;
   height:76px;
@@ -165,7 +201,6 @@ header {background:#020c1e}
   background:var(--red);
   box-shadow:0 5px 16px rgba(0,0,0,.2);
 }
-
 .method-icon svg {
   width:39px;
   height:39px;
@@ -175,14 +210,12 @@ header {background:#020c1e}
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
 .method-step h3 {
   color:#fff;
   font-size:15px;
   font-weight:700;
   margin:0 0 7px;
 }
-
 .method-step p {
   margin:0;
   color:#d5deeb;
@@ -192,14 +225,12 @@ header {background:#020c1e}
 }
 
 /* ETIQUETTES GENERALES */
-
 .tags {
   display:flex;
   flex-wrap:wrap;
   gap:8px;
   margin:16px 0;
 }
-
 .tag {
   display:inline-block;
   background:#eaf0f7;
@@ -209,9 +240,6 @@ header {background:#020c1e}
   font-size:12px;
   font-weight:500;
 }
-
-/* NOUVEAUX ENCADRES DE L'ACCUEIL */
-
 .hero-tags {
   display:flex;
   justify-content:center;
@@ -221,7 +249,6 @@ header {background:#020c1e}
   margin:42px auto 0;
   max-width:1050px;
 }
-
 .hero-tags .tag {
   display:flex;
   align-items:center;
@@ -242,7 +269,6 @@ header {background:#020c1e}
   line-height:1.35;
   white-space:nowrap;
 }
-
 .hero-tags .tag svg {
   flex:0 0 29px;
   width:29px;
@@ -254,14 +280,12 @@ header {background:#020c1e}
   stroke-linejoin:round;
 }
 
-/* CONTENU DU SITE */
-
+/* CONTENU */
 main {
   max-width:800px;
   margin:0 auto;
   padding:24px 15px;
 }
-
 .card {
   background:#fff;
   border-radius:16px;
@@ -269,18 +293,15 @@ main {
   margin-bottom:22px;
   box-shadow:0 3px 15px rgba(0,0,0,.045);
 }
-
 .card h2 {
   margin-top:0;
   color:var(--navy);
   font-weight:800;
 }
-
 .card h3 {
   color:var(--navy);
   font-weight:700;
 }
-
 button {
   background:var(--red);
   color:#fff;
@@ -292,23 +313,18 @@ button {
   cursor:pointer;
   transition:transform .2s ease,box-shadow .2s ease,filter .2s ease;
 }
-
 button.full {width:100%}
 button.secondary {background:var(--navy)}
-
 button:disabled {
   opacity:.5;
   cursor:default;
 }
-
 button:focus-visible {
   outline:3px solid #ffbd52;
   outline-offset:3px;
 }
-
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .method-step:hover {transform:translateY(-5px)}
-
   button:hover:not(:disabled) {
     transform:translateY(-3px);
     box-shadow:0 8px 18px rgba(20,36,62,.19);
@@ -317,7 +333,6 @@ button:focus-visible {
 }
 
 /* QCM DECOUVERTE */
-
 .discovery-card {
   position:relative;
   overflow:hidden;
@@ -328,7 +343,6 @@ button:focus-visible {
   text-align:center;
   box-shadow:0 9px 28px rgba(20,36,62,.08);
 }
-
 .discovery-label {
   display:inline-flex;
   align-items:center;
@@ -344,7 +358,6 @@ button:focus-visible {
   letter-spacing:.6px;
   text-transform:uppercase;
 }
-
 .discovery-label svg {
   width:20px;
   height:20px;
@@ -352,7 +365,6 @@ button:focus-visible {
   stroke:currentColor;
   stroke-width:2;
 }
-
 .discovery-title {
   max-width:650px;
   margin:22px auto 4px;
@@ -363,7 +375,6 @@ button:focus-visible {
   line-height:1.05;
   text-transform:uppercase;
 }
-
 .discovery-accent {
   display:inline-block;
   position:relative;
@@ -376,7 +387,6 @@ button:focus-visible {
   line-height:1.1;
   text-transform:uppercase;
 }
-
 .discovery-accent::after {
   content:"";
   display:block;
@@ -387,7 +397,6 @@ button:focus-visible {
   background:var(--red);
   transform:rotate(-2deg);
 }
-
 .discovery-infos {
   display:flex;
   justify-content:center;
@@ -399,13 +408,11 @@ button:focus-visible {
   font-size:12px;
   font-weight:700;
 }
-
 .discovery-info {
   display:inline-flex;
   align-items:center;
   gap:7px;
 }
-
 .discovery-info svg {
   width:20px;
   height:20px;
@@ -415,7 +422,6 @@ button:focus-visible {
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
 .discovery-start {
   display:inline-flex;
   justify-content:center;
@@ -430,13 +436,11 @@ button:focus-visible {
   letter-spacing:.6px;
   text-transform:uppercase;
 }
-
 .discovery-start svg {
   width:22px;
   height:22px;
   fill:currentColor;
 }
-
 .discovery-bottom {
   margin:23px -28px -32px;
   padding:14px;
@@ -445,7 +449,6 @@ button:focus-visible {
   font-size:12px;
   font-weight:700;
 }
-
 .discovery-bottom span {
   color:#16803a;
   font-size:17px;
@@ -453,23 +456,18 @@ button:focus-visible {
 }
 
 /* QCM INTERACTIF */
-
-.hidden {display:none!important}
-
 .progress {
   height:9px;
   background:#e3e8f0;
   border-radius:20px;
   overflow:hidden;
 }
-
 #bar {
   height:100%;
   width:0;
   background:var(--red);
   transition:width .2s ease;
 }
-
 .quiz-theme {
   display:inline-block;
   margin:12px 0 6px;
@@ -480,18 +478,15 @@ button:focus-visible {
   font-size:11px;
   font-weight:800;
 }
-
 #counter {
   color:var(--muted);
   font-size:13px;
   font-weight:700;
 }
-
 #instruction {
   color:var(--muted);
   font-size:12px;
 }
-
 .option {
   display:flex;
   align-items:center;
@@ -502,57 +497,47 @@ button:focus-visible {
   margin:10px 0;
   cursor:pointer;
 }
-
 .option:hover {
   border-color:var(--red);
   background:#fff8f9;
 }
-
 .option:has(input:checked) {
   border-color:var(--red);
   background:#fff1f3;
 }
-
 .option input {
   accent-color:var(--red);
   flex-shrink:0;
 }
-
 .actions {
   display:flex;
   justify-content:space-between;
   gap:10px;
   margin-top:20px;
 }
-
 .explanation {
   background:#f2f5fa;
   padding:15px;
   border-radius:10px;
   margin:15px 0;
 }
-
 .explanation h3 {font-size:15px}
 .explanation p {font-size:13px}
-
 .correct {
   color:#16803a;
   font-weight:700;
 }
-
 .wrong {
   color:#c62828;
   font-weight:700;
 }
 
 /* ABONNEMENT PREMIUM */
-
 #premium {
   background:transparent;
   padding:0;
   box-shadow:none;
 }
-
 .premium-banner {
   position:relative;
   min-height:340px;
@@ -563,7 +548,6 @@ button:focus-visible {
   margin-bottom:20px;
   box-shadow:0 4px 16px rgba(20,36,62,.13);
 }
-
 .premium-photo {
   position:absolute;
   inset:0 0 0 auto;
@@ -571,7 +555,6 @@ button:focus-visible {
   background:url("./premium-pompier.jpg") 45% center/cover no-repeat;
   opacity:.94;
 }
-
 .premium-banner-copy {
   position:relative;
   z-index:1;
@@ -585,23 +568,19 @@ button:focus-visible {
   );
   min-height:340px;
 }
-
 .premium-head {
   display:flex;
   align-items:flex-start;
   justify-content:space-between;
   gap:12px;
 }
-
 .premium-head h2 {
   margin:0;
   color:#fff;
   font-size:clamp(21px,3.8vw,29px);
   line-height:1.3;
 }
-
 .premium-crown {color:#f6cb65}
-
 .premium-price {
   background:var(--red);
   border-radius:12px;
@@ -612,27 +591,23 @@ button:focus-visible {
   line-height:1.15;
   font-weight:800;
 }
-
 .premium-price small {
   display:block;
   font-size:12px;
   font-weight:500;
 }
-
 .premium-subtitle {
   margin:13px 0 17px;
   max-width:560px;
   font-size:14px;
   font-weight:600;
 }
-
 .premium-list {
   list-style:none;
   margin:0;
   padding:0;
   max-width:570px;
 }
-
 .premium-list li {
   position:relative;
   margin:10px 0;
@@ -640,7 +615,6 @@ button:focus-visible {
   font-size:13px;
   line-height:1.6;
 }
-
 .premium-list li::before {
   content:"✓";
   position:absolute;
@@ -650,12 +624,10 @@ button:focus-visible {
   font-size:20px;
   font-weight:800;
 }
-
 .premium-cta {
   max-width:570px;
   margin-top:25px;
 }
-
 .premium-cta button {
   width:100%;
   background:var(--red);
@@ -664,7 +636,6 @@ button:focus-visible {
   padding:15px 20px;
   font-weight:800;
 }
-
 .premium-cta p {
   text-align:center;
   color:#d5deeb;
@@ -673,33 +644,28 @@ button:focus-visible {
 }
 
 /* PLANNING D'ENTRAINEMENT */
-
 .weekly-plan {
   background:#fff;
   border-radius:16px;
   padding:25px;
   box-shadow:0 3px 15px rgba(0,0,0,.045);
 }
-
 .weekly-plan h2 {
   color:var(--navy);
   margin:0 0 8px;
   font-size:23px;
 }
-
 .weekly-plan > p {
   margin:0;
   font-size:13px;
   color:#43536a;
 }
-
 .schedule-grid {
   display:grid;
   grid-template-columns:repeat(5,minmax(0,1fr));
   gap:7px;
   margin:20px 0;
 }
-
 .schedule-day {
   --daycolor:#14243e;
   display:flex;
@@ -713,7 +679,6 @@ button:focus-visible {
   background:#fff;
   transition:transform .2s ease,box-shadow .2s ease;
 }
-
 .schedule-day > strong {
   display:block;
   width:100%;
@@ -722,14 +687,12 @@ button:focus-visible {
   background:var(--daycolor);
   font-size:11px;
 }
-
 .schedule-icon {
   color:var(--daycolor);
   font-size:25px;
   line-height:1;
   margin:12px 0 5px;
 }
-
 .schedule-day b {
   display:grid;
   place-items:center;
@@ -740,7 +703,6 @@ button:focus-visible {
   line-height:1.35;
   overflow-wrap:anywhere;
 }
-
 .schedule-day em {
   display:block;
   width:calc(100% - 8px);
@@ -753,13 +715,11 @@ button:focus-visible {
   font-style:normal;
   font-weight:700;
 }
-
 .day-fire {--daycolor:#bd2835}
 .day-aid {--daycolor:#1768b5}
 .day-ops {--daycolor:#d57914}
 .day-team {--daycolor:#16834d}
 .day-admin {--daycolor:#70429c}
-
 .revision-day {
   display:flex;
   flex-direction:column;
@@ -776,7 +736,6 @@ button:focus-visible {
   font-weight:600;
   line-height:1.35;
 }
-
 .revision-day svg {
   width:16px;
   height:16px;
@@ -788,7 +747,6 @@ button:focus-visible {
 }
 
 /* CONCOURS BLANC */
-
 .mock-banner {
   margin:18px 0 0;
   padding:20px;
@@ -798,14 +756,12 @@ button:focus-visible {
   box-shadow:0 3px 12px rgba(20,36,62,.05);
   text-align:center;
 }
-
 .mock-head {
   display:flex;
   align-items:center;
   gap:14px;
   text-align:left;
 }
-
 .mock-timer {
   display:grid;
   place-items:center;
@@ -815,7 +771,6 @@ button:focus-visible {
   background:#fae8ea;
   color:var(--red);
 }
-
 .mock-timer svg,
 .mock-clock svg {
   width:26px;
@@ -826,7 +781,6 @@ button:focus-visible {
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-
 .mock-eyebrow {
   display:block;
   color:var(--red);
@@ -834,27 +788,23 @@ button:focus-visible {
   font-weight:800;
   letter-spacing:.5px;
 }
-
 .mock-head h3 {
   margin:3px 0;
   color:var(--navy);
   font-size:22px;
   line-height:1.2;
 }
-
 .mock-head p {
   margin:0;
   color:var(--muted);
   font-size:12px;
 }
-
 .mock-stats {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
   gap:10px;
   margin:17px 0 12px;
 }
-
 .mock-stat {
   display:flex;
   flex-direction:column;
@@ -867,20 +817,16 @@ button:focus-visible {
   color:#475569;
   font-size:12px;
 }
-
 .mock-stat strong {
   color:var(--red);
   font-size:25px;
   line-height:1.1;
 }
-
 .mock-clock {color:var(--red)}
-
 .mock-details {
   color:#475569;
   font-size:12px;
 }
-
 .mock-ribbon {
   margin-top:14px;
   padding:11px;
@@ -892,19 +838,16 @@ button:focus-visible {
 }
 
 /* ENTRAINEMENTS A VENIR */
-
 .training {
   padding:17px;
   border:1px solid #e1e5ec;
   border-radius:12px;
   margin:12px 0;
 }
-
 .training p {
   color:var(--muted);
   font-size:13px;
 }
-
 footer {
   text-align:center;
   color:var(--muted);
@@ -913,72 +856,64 @@ footer {
 }
 
 /* VERSION TELEPHONE */
-
 @media(max-width:650px) {
   .hero-logo {
     width:65%;
     top:12px;
     left:12px;
   }
-
+  .menu-wrap {
+    top:13px;
+    right:12px;
+  }
+  .menu-toggle {
+    width:44px;
+    height:43px;
+  }
   .hero-content {padding:135px 17px 45px}
-
   .hero-title {
     font-size:clamp(26px,7vw,39px);
     letter-spacing:-.5px;
   }
-
   .hero-eyebrow {
     font-size:10px;
     letter-spacing:1.5px;
   }
-
   .hero-intro {
     margin-top:25px;
     font-size:14px;
   }
-
   .hero-description {
     font-size:12px;
     line-height:1.85;
   }
-
   .hero-motto {margin-top:30px}
   .hero-motto span {font-size:18px}
   .method {margin-top:45px}
-
   .method-heading {
     font-size:12px;
     margin-bottom:24px;
   }
-
   .method-steps {
     grid-template-columns:repeat(2,minmax(0,1fr));
     column-gap:18px;
     row-gap:32px;
   }
-
   .method-icon {
     width:68px;
     height:68px;
     margin-bottom:13px;
   }
-
   .method-icon svg {
     width:34px;
     height:34px;
   }
-
   .method-step h3 {font-size:13px}
   .method-step p {font-size:11px}
-
-  /* ENCADRES RESPONSIVE */
-
   .hero-tags {
     gap:10px;
     margin-top:35px;
   }
-
   .hero-tags .tag {
     min-height:55px;
     padding:10px 13px;
@@ -986,34 +921,21 @@ footer {
     border-width:2px;
     white-space:normal;
   }
-
   .hero-tags .tag svg {
     width:23px;
     height:23px;
     flex-basis:23px;
   }
-
   .card {padding:19px}
   .discovery-card {padding:26px 15px}
   .discovery-label {font-size:19px}
-
-  .discovery-title {
-    font-size:clamp(32px,8vw,42px);
-  }
-
-  .discovery-accent {
-    font-size:clamp(33px,8vw,44px);
-  }
-
+  .discovery-title {font-size:clamp(32px,8vw,42px)}
+  .discovery-accent {font-size:clamp(33px,8vw,44px)}
   .discovery-infos {
     gap:10px 14px;
     font-size:11px;
   }
-
-  .discovery-bottom {
-    margin:22px -15px -26px;
-  }
-
+  .discovery-bottom {margin:22px -15px -26px}
   .premium-banner-copy {
     padding:19px 16px;
     background:linear-gradient(
@@ -1023,62 +945,49 @@ footer {
       rgba(16,39,68,.78) 100%
     );
   }
-
   .premium-photo {
     width:50%;
     opacity:.32;
   }
-
   .premium-head h2 {font-size:20px}
-
   .premium-price {
     font-size:20px;
     padding:7px 9px;
   }
-
   .premium-price small {font-size:11px}
   .premium-subtitle {font-size:12px}
-
   .premium-list li {
     font-size:11px;
     padding-left:24px;
   }
-
   .weekly-plan {padding:18px 12px}
   .weekly-plan h2 {font-size:20px}
   .schedule-grid {gap:4px}
   .schedule-day {min-height:230px}
-
   .schedule-day > strong {
     font-size:10px;
     padding:7px 0;
   }
-
   .schedule-icon {font-size:20px}
   .schedule-day b {font-size:9px}
-
   .schedule-day em {
     font-size:9px;
     padding:6px 1px;
   }
-
   .revision-day {
     font-size:9px;
     padding:6px 2px;
   }
-
   .mock-banner {padding:15px 12px}
   .mock-head h3 {font-size:18px}
   .mock-eyebrow {font-size:9px}
 }
-
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .schedule-day:hover {
     transform:translateY(-4px);
     box-shadow:0 8px 18px rgba(20,36,62,.13);
   }
 }
-
 @media(prefers-reduced-motion:reduce) {
   html {scroll-behavior:auto}
   .method-step,
@@ -1092,7 +1001,6 @@ footer {
 <body>
 
 <!-- ACCUEIL -->
-
 <header>
 <section class="hero">
 
@@ -1101,6 +1009,31 @@ footer {
   alt="Logo Objectif Caporal SPP"
   class="hero-logo"
 >
+
+<!-- MENU EN HAUT A DROITE -->
+<nav class="menu-wrap" aria-label="Navigation principale">
+  <button
+    class="menu-toggle"
+    id="menuToggle"
+    type="button"
+    aria-label="Ouvrir le menu"
+    aria-expanded="false"
+    aria-controls="menuPanel"
+    onclick="toggleMenu()"
+  >
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 6h16M4 12h16M4 18h16"/>
+    </svg>
+  </button>
+
+  <div class="menu-panel hidden" id="menuPanel">
+    <a href="index.html">Accueil</a>
+    <a href="premium.html" class="premium-link">Espace Premium</a>
+    <a href="premium.html#compte">Mon compte</a>
+    <a href="#discovery" onclick="closeMenu()">QCM Découverte</a>
+    <a href="#premium" onclick="closeMenu()">Abonnement</a>
+  </div>
+</nav>
 
 <div class="hero-content">
 
@@ -1133,7 +1066,6 @@ footer {
   </div>
 
   <div class="method">
-
     <h2 class="method-heading">
       UNE MÉTHODE POUR PROGRESSER
     </h2>
@@ -1187,8 +1119,6 @@ footer {
     </div>
   </div>
 
-  <!-- TROIS ENCADRES MODIFIES -->
-
   <div class="tags hero-tags">
 
     <span class="tag">
@@ -1224,13 +1154,12 @@ footer {
 <main>
 
 <!-- QCM DECOUVERTE -->
-
 <section class="card discovery-card" id="discovery">
 
   <div class="discovery-label">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path d="M12 22c5 0 8-3.6 8-8 0-3.6-2-6.3-4-8-.2 3-1.5 4-2.5 4C13.7 6.5 11 3 8 2c.3 4-1.5 6-3 8-1 1.4-1 3-1 4 0 4.4 3 8 8 8Z"/>
-      <path d="M12 22c2.5 0 4-1.8 4-4 0-2-1.2-3.2-3-4-.2 1.8-1 2.5-2 3-1-1-1.5-2-1.5-3.5C8 15 8 16.5 8 18c0 2.2 1.5 4 4 4Z"/>
+      <path d="M12 22c2.5 0 4-1.8 4-4 0-2-1.2-3-3-4-.2 1.8-1 2.5-2 3-1-1-1.5-2-1.5-3.5C8 15 8 16.5 8 18c0 2.2 1.5 4 4 4Z"/>
     </svg>
     QCM DÉCOUVERTE
   </div>
@@ -1285,11 +1214,9 @@ footer {
 </section>
 
 <!-- QUESTIONS -->
-
 <section class="card hidden" id="quiz">
 
   <h2>QCM Découverte</h2>
-
   <p id="counter"></p>
 
   <div class="progress">
@@ -1297,26 +1224,15 @@ footer {
   </div>
 
   <div class="quiz-theme" id="quizTheme"></div>
-
   <h3 id="question"></h3>
-
   <p id="instruction"></p>
-
   <div id="options"></div>
 
   <div class="actions">
-    <button
-      class="secondary"
-      id="previous"
-      onclick="previousQuestion()"
-    >
+    <button class="secondary" id="previous" onclick="previousQuestion()">
       Précédent
     </button>
-
-    <button
-      id="next"
-      onclick="nextQuestion()"
-    >
+    <button id="next" onclick="nextQuestion()">
       Suivant
     </button>
   </div>
@@ -1324,13 +1240,10 @@ footer {
 </section>
 
 <!-- RESULTATS -->
-
 <section class="card hidden" id="results">
 
   <h2>Résultats du QCM</h2>
-
   <h3 id="score"></h3>
-
   <div id="corrections"></div>
 
   <button onclick="startQuiz()">
@@ -1340,7 +1253,6 @@ footer {
 </section>
 
 <!-- ABONNEMENT PREMIUM -->
-
 <section class="card" id="premium">
 
   <div class="premium-banner">
@@ -1408,27 +1320,22 @@ footer {
       </ul>
 
       <div class="premium-cta">
-
         <button class="full" disabled>
           S'abonner à l'offre Premium
         </button>
-
         <p>
           Offre en préparation, bientôt disponible.
           Aucun paiement activé.
         </p>
-
       </div>
 
     </div>
   </div>
 
   <!-- PLANNING D'ENTRAINEMENT -->
-
   <div class="weekly-plan">
 
     <h2>Planning d'entraînement</h2>
-
     <p>
       Un thème par jour, avec les notions de sécurité
       opérationnelle intégrées à chaque discipline.
@@ -1441,7 +1348,6 @@ footer {
         <span class="schedule-icon" aria-hidden="true">♨</span>
         <b>Incendie</b>
         <em>20 questions</em>
-
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1456,7 +1362,6 @@ footer {
         <span class="schedule-icon" aria-hidden="true">✚</span>
         <b>SSUAP</b>
         <em>20 questions</em>
-
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1471,10 +1376,9 @@ footer {
         <span class="schedule-icon" aria-hidden="true">⚠</span>
         <b>Opérations diverses</b>
         <em>20 questions</em>
-
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
+            <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1Z"/>
             <path d="M12 7v13"/>
           </svg>
           <span>Fiche de révision du jour</span>
@@ -1486,7 +1390,6 @@ footer {
         <span class="schedule-icon" aria-hidden="true">♟</span>
         <b>Équipier SP</b>
         <em>20 questions</em>
-
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1501,7 +1404,6 @@ footer {
         <span class="schedule-icon" aria-hidden="true">▤</span>
         <b>Culture administrative et organisation des secours</b>
         <em>20 questions</em>
-
         <div class="revision-day">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 7c-2.7-1.6-5.3-1.8-9-1v13c3.7-.8 6.3-.6 9 1 2.7-1.6 5.3-1.8 9-1V6c-3.7-.8-6.3-.6-9 1Z"/>
@@ -1514,11 +1416,9 @@ footer {
     </div>
 
     <!-- CONCOURS BLANC -->
-
     <div class="mock-banner">
 
       <div class="mock-head">
-
         <div class="mock-timer" aria-hidden="true">
           <svg viewBox="0 0 24 24">
             <circle cx="12" cy="13" r="8"/>
@@ -1533,16 +1433,13 @@ footer {
           <h3>CONCOURS BLANC</h3>
           <p>Mets tes connaissances à l'épreuve !</p>
         </div>
-
       </div>
 
       <div class="mock-stats">
-
         <div class="mock-stat">
           <strong>40</strong>
           <span>Questions</span>
         </div>
-
         <div class="mock-stat">
           <span class="mock-clock" aria-hidden="true">
             <svg viewBox="0 0 24 24">
@@ -1552,7 +1449,6 @@ footer {
           </span>
           <span>Épreuve chronométrée</span>
         </div>
-
       </div>
 
       <div class="mock-details">
@@ -1564,13 +1460,10 @@ footer {
       </div>
 
     </div>
-
   </div>
-
 </section>
 
-<!-- ENTRAINEMENTS A VENIR -->
-
+<!-- PRESENTATION DES FONCTIONNALITES -->
 <section class="card">
 
   <h2>Mes entraînements</h2>
@@ -1598,10 +1491,14 @@ footer {
 
   <div class="training">
     <strong>Ma progression</strong>
-    <p>
-      Scores, statistiques et points faibles.
-    </p>
+    <p>Scores, statistiques et points faibles.</p>
   </div>
+
+  <a href="premium.html" style="text-decoration:none">
+    <button class="full" type="button">
+      Découvrir l'espace Premium
+    </button>
+  </a>
 
 </section>
 
@@ -1617,12 +1514,38 @@ footer {
 
 <script>
 
-/* BANQUE DES 20 QUESTIONS DECOUVERTE */
+/* MENU */
+function toggleMenu() {
+  const panel=document.getElementById("menuPanel");
+  const button=document.getElementById("menuToggle");
+  const isHidden=panel.classList.toggle("hidden");
+  button.setAttribute("aria-expanded",String(!isHidden));
+  button.setAttribute(
+    "aria-label",
+    isHidden?"Ouvrir le menu":"Fermer le menu"
+  );
+}
 
+function closeMenu() {
+  document.getElementById("menuPanel").classList.add("hidden");
+  document.getElementById("menuToggle")
+    .setAttribute("aria-expanded","false");
+}
+
+document.addEventListener("click",function(event) {
+  if(!event.target.closest(".menu-wrap")) {
+    closeMenu();
+  }
+});
+
+document.addEventListener("keydown",function(event) {
+  if(event.key==="Escape") closeMenu();
+});
+
+/* BANQUE DES 20 QUESTIONS DECOUVERTE */
 const questions = [
 
   /* INCENDIE */
-
   {
     theme:"Incendie",
     q:"Quel phénomène permet à un incendie de se propager par déplacement de gaz chauds ?",
@@ -1635,7 +1558,6 @@ const questions = [
     good:[1],
     why:"La convection correspond au transport de chaleur par le mouvement des gaz et des fluides."
   },
-
   {
     theme:"Incendie",
     q:"Quels éléments peuvent favoriser le développement d'un incendie ?",
@@ -1648,7 +1570,6 @@ const questions = [
     good:[0,1,2],
     why:"Le feu nécessite du combustible, un comburant et une énergie d'activation. Leur disponibilité influence son développement."
   },
-
   {
     theme:"Incendie",
     q:"Quelle est la fonction principale d'une lance à incendie ?",
@@ -1661,7 +1582,6 @@ const questions = [
     good:[2],
     why:"Une lance sert à projeter un agent extincteur, généralement de l'eau, avec un débit et un jet adaptés."
   },
-
   {
     theme:"Incendie",
     q:"Quels signes peuvent traduire une dégradation des conditions à l'intérieur d'un bâtiment en feu ?",
@@ -1676,7 +1596,6 @@ const questions = [
   },
 
   /* SSUAP */
-
   {
     theme:"SSUAP",
     q:"Quelle position est généralement indiquée pour une victime inconsciente qui respire normalement, hors situation particulière ?",
@@ -1689,7 +1608,6 @@ const questions = [
     good:[3],
     why:"La PLS aide à maintenir les voies aériennes dégagées chez une victime inconsciente qui respire normalement, en tenant compte des circonstances et des protocoles."
   },
-
   {
     theme:"SSUAP",
     q:"Quels signes peuvent faire suspecter une détresse respiratoire ?",
@@ -1702,7 +1620,6 @@ const questions = [
     good:[0,1,2],
     why:"Une difficulté à parler, une fréquence respiratoire anormale et une cyanose sont des signes d'alerte."
   },
-
   {
     theme:"SSUAP",
     q:"Quel appareil permet d'analyser le rythme cardiaque et, si nécessaire, de délivrer un choc électrique ?",
@@ -1715,7 +1632,6 @@ const questions = [
     good:[1],
     why:"Le DAE analyse le rythme cardiaque et guide les gestes, notamment l'éventuelle délivrance d'un choc."
   },
-
   {
     theme:"SSUAP",
     q:"Face à une hémorragie externe abondante, quelles actions sont adaptées ?",
@@ -1730,7 +1646,6 @@ const questions = [
   },
 
   /* OPERATIONS DIVERSES */
-
   {
     theme:"Opérations diverses",
     q:"Lors d'une intervention pour une fuite de gaz, quelle action doit être évitée ?",
@@ -1743,7 +1658,6 @@ const questions = [
     good:[2],
     why:"Un interrupteur peut provoquer une étincelle susceptible d'enflammer une atmosphère explosive."
   },
-
   {
     theme:"Opérations diverses",
     q:"Quels risques peuvent être présents lors d'une intervention pour inondation ?",
@@ -1756,7 +1670,6 @@ const questions = [
     good:[0,1,2],
     why:"L'eau peut masquer des obstacles, présenter des risques sanitaires et entrer en contact avec des installations électriques."
   },
-
   {
     theme:"Opérations diverses",
     q:"Quel équipement permet principalement d'évacuer de l'eau d'un local inondé ?",
@@ -1769,7 +1682,6 @@ const questions = [
     good:[0],
     why:"La pompe d'épuisement permet d'aspirer et de refouler l'eau vers une zone adaptée."
   },
-
   {
     theme:"Opérations diverses",
     q:"Quelles précautions sont pertinentes en présence d'un arbre menaçant de tomber ?",
@@ -1784,7 +1696,6 @@ const questions = [
   },
 
   /* EQUIPIER SP */
-
   {
     theme:"Équipier SP",
     q:"À quoi sert principalement un appareil respiratoire isolant (ARI) ?",
@@ -1797,7 +1708,6 @@ const questions = [
     good:[1],
     why:"L'ARI fournit une réserve d'air respirable indépendante de l'atmosphère ambiante."
   },
-
   {
     theme:"Équipier SP",
     q:"Quels contrôles sont pertinents avant l'engagement avec un ARI ?",
@@ -1810,7 +1720,6 @@ const questions = [
     good:[0,1,2],
     why:"Les contrôles avant engagement permettent de vérifier la disponibilité et le fonctionnement de l'équipement."
   },
-
   {
     theme:"Équipier SP",
     q:"Quel est le rôle principal d'un binôme en intervention ?",
@@ -1823,7 +1732,6 @@ const questions = [
     good:[3],
     why:"Le travail en binôme favorise la coordination, la réalisation des missions et la sécurité des intervenants."
   },
-
   {
     theme:"Équipier SP",
     q:"Quelles informations sont utiles dans un compte rendu opérationnel ?",
@@ -1838,7 +1746,6 @@ const questions = [
   },
 
   /* CULTURE ADMINISTRATIVE */
-
   {
     theme:"Culture administrative",
     q:"Que signifie le sigle SDIS ?",
@@ -1851,7 +1758,6 @@ const questions = [
     good:[0],
     why:"SDIS signifie Service départemental d'incendie et de secours."
   },
-
   {
     theme:"Culture administrative",
     q:"Quelles missions relèvent des services d'incendie et de secours ?",
@@ -1864,7 +1770,6 @@ const questions = [
     good:[0,1,2],
     why:"Les services d'incendie et de secours assurent notamment la prévention, la protection, la lutte contre les incendies et les secours d'urgence."
   },
-
   {
     theme:"Culture administrative",
     q:"Qui assure la direction des opérations de secours (DOS) dans le cadre habituel des pouvoirs de police ?",
@@ -1877,7 +1782,6 @@ const questions = [
     good:[1],
     why:"La direction des opérations de secours relève de l'autorité de police compétente, généralement le maire ou le préfet selon les circonstances."
   },
-
   {
     theme:"Culture administrative",
     q:"Quelles affirmations concernant le COS sont exactes ?",
@@ -1890,41 +1794,31 @@ const questions = [
     good:[0,1,2],
     why:"Le COS conduit et coordonne les opérations de secours sous l'autorité du DOS."
   }
-
 ];
 
 /* ETAT DU QCM */
-
 let current=0;
 let answers=[];
 
 /* DEMARRER LE QCM */
-
 function startQuiz() {
-
   current=0;
   answers=questions.map(()=>[]);
 
   document.getElementById("discovery")
     .classList.add("hidden");
-
   document.getElementById("results")
     .classList.add("hidden");
-
   document.getElementById("quiz")
     .classList.remove("hidden");
 
   showQuestion();
-
   document.getElementById("quiz")
     .scrollIntoView({behavior:"smooth"});
-
 }
 
 /* AFFICHER UNE QUESTION */
-
 function showQuestion() {
-
   const q=questions[current];
 
   document.getElementById("counter").textContent=
@@ -1934,7 +1828,6 @@ function showQuestion() {
     ((current+1)/questions.length*100)+"%";
 
   document.getElementById("quizTheme").textContent=q.theme;
-
   document.getElementById("question").textContent=q.q;
 
   document.getElementById("instruction").textContent=
@@ -1946,20 +1839,16 @@ function showQuestion() {
   area.innerHTML="";
 
   q.a.forEach((answer,i)=>{
-
     const label=document.createElement("label");
     label.className="option";
 
     const input=document.createElement("input");
-
     input.type=q.good.length>1?"checkbox":"radio";
     input.name="answer";
     input.checked=answers[current].includes(i);
 
     input.onchange=()=>{
-
       if(q.good.length>1) {
-
         if(input.checked) {
           if(!answers[current].includes(i)) {
             answers[current].push(i);
@@ -1968,80 +1857,57 @@ function showQuestion() {
           answers[current]=answers[current]
             .filter(x=>x!==i);
         }
-
       } else {
         answers[current]=[i];
       }
-
       showQuestion();
     };
 
     label.appendChild(input);
     label.appendChild(document.createTextNode(answer));
-
     area.appendChild(label);
-
   });
 
-  document.getElementById("previous").disabled=
-    current===0;
-
+  document.getElementById("previous").disabled=current===0;
   document.getElementById("next").textContent=
     current===questions.length-1
       ?"Terminer le QCM"
       :"Suivant";
-
 }
 
 /* QUESTION PRECEDENTE */
-
 function previousQuestion() {
-
   if(current>0) {
     current--;
     showQuestion();
   }
-
 }
 
 /* QUESTION SUIVANTE */
-
 function nextQuestion() {
-
   if(current<questions.length-1) {
     current++;
     showQuestion();
   } else {
     finishQuiz();
   }
-
 }
 
 /* COMPARER LES REPONSES */
-
 function sameAnswers(a,b) {
-
   return a.length===b.length &&
     a.every(x=>b.includes(x));
-
 }
 
 /* CORRIGER LE QCM */
-
 function finishQuiz() {
-
   let score=0;
-
   const area=document.getElementById("corrections");
   area.innerHTML="";
 
   questions.forEach((q,i)=>{
-
     const correct=sameAnswers(answers[i],q.good);
-
-    if(correct) {
-      score++;
-    }
+    if(correct) score++;
 
     const block=document.createElement("div");
     block.className="explanation";
@@ -2062,45 +1928,33 @@ function finishQuiz() {
     block.appendChild(status);
 
     const given=document.createElement("p");
-
     given.textContent="Ta réponse : "+
       (answers[i].length
         ?answers[i].map(x=>q.a[x]).join(", ")
         :"Aucune réponse");
-
     block.appendChild(given);
 
     const expected=document.createElement("p");
-
     expected.textContent="Bonne(s) réponse(s) : "+
       q.good.map(x=>q.a[x]).join(", ");
-
     block.appendChild(expected);
 
     const explanation=document.createElement("p");
     explanation.textContent=q.why;
-
     block.appendChild(explanation);
 
     area.appendChild(block);
-
   });
 
   document.getElementById("score").textContent=
     "Ton score : "+score+" / "+questions.length;
 
-  document.getElementById("quiz")
-    .classList.add("hidden");
-
-  document.getElementById("results")
-    .classList.remove("hidden");
-
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("results").classList.remove("hidden");
   document.getElementById("results")
     .scrollIntoView({behavior:"smooth"});
-
 }
 
 </script>
-
 </body>
 </html>
